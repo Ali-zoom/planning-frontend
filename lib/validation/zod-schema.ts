@@ -1,63 +1,88 @@
-
 import { z } from "zod";
 
-
 // Makwenat schema
-export const makwenatSchema = z.object({
-  mukwenID: z.number(),
-  projectID: z.number(),
+export const EditMakwenatSchema = z.object({
+  // mukwenID: z.number(),
+  // projectID: z.number(),
 
-  mukwenName: z.string().optional(),
-  KulfaTotal: z.string().optional(),
-  txtehala: z.string().optional(),
-  txtcompany: z.string().optional(),
-  txtakedNumber: z.string().optional(),
-  dtakedDate: z.string().optional(),
+  mukwenName: z.string().min(1, { message: "*" }),
+  KulfaTotal: z.string().min(1, { message: "*" }),
+  txtehala: z.string().min(1, { message: "*" }),
+  txtcompany: z.string().nullish().optional(),
+  txtakedNumber: z.string().nullish().optional(),
+  dtakedDate: z.string().nullish().optional(),
+  txtContractName: z.string().nullish().optional(),
+  txtMobashraDate: z.string().nullish().optional(),
   txtnotes: z.string().optional(),
-  muda: z.string().optional(),
-  txtLocation: z.string().optional(),
-  txtContractName: z.string().optional(),
-  txtMobashraDate: z.string().optional(),
-  txtMokemName: z.string().optional(),
-  txtMobile: z.string().optional(),
-  imageData: z.string().optional(),
 
   // Replace these placeholders with the actual nested schemas
-  motabaa_fanya: z.array(z.any()),
-  motabaa_Maly: z.array(z.any()),
-  motabaa_Qanwn: z.array(z.any()),
+  // motabaa_fanya: z.array(z.any()),
+  // motabaa_Maly: z.array(z.any()),
+  // motabaa_Qanwn: z.array(z.any()),
 });
-
 
 // Project schema
-export const editProjectSchema = z.object({
-  
-proID:z.number(),
-  Estethmar: z.string().min(1,{message:"*"}).optional(),
-  Bab: z.string().min(1,{message:"*"}).optional(),
-  Keshem: z.string().min(1,{message:"*"}).optional(),
-  Qataa: z.string().min(1,{message:"*"}).optional(),
-  Mada: z.string().min(1,{message:"*"}).optional(),
-  Nawaa: z.string().min(1,{message:"*"}).optional(),
-  Tasalsl: z.string().min(1,{message:"*"}).optional(),
+export const EditProjectSchema = z.object({
+  proID: z.number().min(1, { message: "*" }),
+  Estethmar: z.string().min(1, { message: "*" }),
+  Bab: z.string().min(1, { message: "*" }),
+  Keshem: z.string().min(1, { message: "*" }),
+  Qataa: z.string().min(1, { message: "*" }),
+  Mada: z.string().min(1, { message: "*" }),
+  Nawaa: z.string().min(1, { message: "*" }),
+  Tasalsl: z.string().min(1, { message: "*" }),
 
-  proname: z.string().min(1,{message:"*"}).optional(),
-  KalfaEdrag: z.string().optional(),
-  Jehamostafed: z.string().min(1,{message:"*"}).optional(),
-  EdragYear: z.string().optional(),
-  adedMkawenat: z.string().optional(),
-
-
+  proname: z.string().min(1, { message: "حقل مطلوب" }),
+  KalfaEdrag: z.string().min(1, { message: "*" }),
+  Jehamostafed: z.string().min(1, { message: "*" }),
+  EdragYear: z.string().min(1, { message: "*" }),
 
   notes: z.string().optional(),
-  currentKulfa: z.string().optional(),
+  currentKulfa: z.string().min(1, { message: "*" }),
 
-  makwenat: z.array(makwenatSchema),
+  makwenat: z.array(EditMakwenatSchema).optional(),
 });
 
+// schemas for add
 
+//Add Makwenat schema
+export const AddMakwenatSchema = z.object({
+  mukwenName: z.string().min(1, { message: "*" }),
+  KulfaTotal: z.string().min(1, { message: "*" }),
+  txtehala: z.string().min(1, { message: "*" }),
+  txtcompany: z.string().nullish().optional(),
+  txtakedNumber: z.string().nullish().optional(),
+  dtakedDate: z.string().nullish().optional(),
+  txtContractName: z.string().nullish().optional(),
+  txtMobashraDate: z.string().nullish().optional(),
+  txtnotes: z.string().optional(),
 
+  // Replace these placeholders with the actual nested schemas
+  // motabaa_fanya: z.array(z.any()),
+  // motabaa_Maly: z.array(z.any()),
+  // motabaa_Qanwn: z.array(z.any()),
+});
 
+// add Project schema
+export const AddProjectSchema = z.object({
+  Estethmar: z.string().min(1, { message: "*" }),
+  Bab: z.string().min(1, { message: "*" }),
+  Keshem: z.string().min(1, { message: "*" }),
+  Qataa: z.string().min(1, { message: "*" }),
+  Mada: z.string().min(1, { message: "*" }),
+  Nawaa: z.string().min(1, { message: "*" }),
+  Tasalsl: z.string().min(1, { message: "*" }),
+
+  proname: z.string().min(1, { message: "حقل مطلوب" }),
+  KalfaEdrag: z.string().min(1, { message: "*" }),
+  Jehamostafed: z.string().min(1, { message: "*" }),
+  EdragYear: z.string().min(1, { message: "*" }),
+
+  notes: z.string().optional(),
+  currentKulfa: z.string().min(1, { message: "*" }),
+
+  makwenat: z.array(AddMakwenatSchema).optional(),
+});
 
 // Add schema
 // export const addProjectSchema = projectSchema.omit({
@@ -73,5 +98,8 @@ proID:z.number(),
 // Types
 // export type ProjectFormData = z.infer<typeof projectSchema>;
 // export type AddProjectData = z.infer<typeof addProjectSchema>;
-export type EditProjectData = z.infer<typeof editProjectSchema>;
-export type MakwenatFormData = z.infer<typeof makwenatSchema>;
+export type EditProjectData = z.infer<typeof EditProjectSchema>;
+export type EditMakwenatData = z.infer<typeof EditMakwenatSchema>;
+
+export type AddProjectData = z.infer<typeof AddProjectSchema>;
+export type AddMakawenatData = z.infer<typeof AddMakwenatSchema>;

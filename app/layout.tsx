@@ -8,6 +8,7 @@ import { DirectionProvider } from "@/components/ui/direction";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { QueryProvider } from "@/providers/react-query-provider";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { Toaster } from "@/components/ui/toast";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <DirectionProvider direction="rtl">
               <Header />
               {children}
+              <Toaster />
               <ReactQueryDevtools />
             </DirectionProvider>
           </ThemeProvider>

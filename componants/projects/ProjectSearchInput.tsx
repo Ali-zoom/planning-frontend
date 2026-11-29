@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Link from "next/link";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
 
 interface Props {
@@ -20,7 +21,7 @@ const ProjectSearchInput = ({ search, setSearch }: Props) => {
         onChange={handelSearchChange}
       />
       <Button className=" py-5 px-3" variant={"default"}>
-        اضافة مشروع
+        <Link href={"/new-project"}> اضافة مشروع</Link>
       </Button>
     </div>
   );

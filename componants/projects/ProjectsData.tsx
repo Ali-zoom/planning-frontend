@@ -26,7 +26,7 @@ const ProjectsData = ({ search, setSearch }: Props) => {
   const limit = 8;
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [debouncedSearch, setDebouncedSearch] = useState<string>();
+  const [debouncedSearch, setDebouncedSearch] = useState<string>(search);
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -38,16 +38,21 @@ const ProjectsData = ({ search, setSearch }: Props) => {
 
   const queryClient = useQueryClient();
   useEffect(() => {
+    if (!data || currentPage >= data.totalPages) return;
+
     const nextPage = currentPage + 1;
 
     queryClient.query({
-      queryKey: ["project-list", { limit: limit, page: nextPage, search: search }],
-      queryFn: () => fetchProjects(nextPage, limit, search),
+      queryKey: [
+        "project-list",
+        { limit: limit, page: nextPage, search: debouncedSearch },
+      ],
+      queryFn: () => fetchProjects(nextPage, limit, debouncedSearch),
     });
   }, [search, currentPage, queryClient]);
 
   const { data, isPending, isError, error, isFetching } =
-    useGetProjectsPagination(currentPage, limit, search);
+    useGetProjectsPagination(currentPage, limit, debouncedSearch);
 
   function goToPage(page: number) {
     if (page < 1) return;
@@ -70,15 +75,17 @@ const ProjectsData = ({ search, setSearch }: Props) => {
           <p className="text-destructive">لاتوجد بيانات تطابق البحث</p>
         ) : (
           projects.map((project) => (
-            <Link key={project.proID} href={{
-    pathname: `/project-details/${project.proID}`,
-    
-  }}>
-            <ProjectCard
+            <Link
               key={project.proID}
-              name={project.proname ?? ""}
-  price={Number(project.currentKulfa) || 0}
-            />
+              href={{
+                pathname: `/project-details/${project.proID}`,
+              }}
+            >
+              <ProjectCard
+                key={project.proID}
+                name={project.proname ?? ""}
+                price={Number(project.currentKulfa) || 0}
+              />
             </Link>
           ))
         )}

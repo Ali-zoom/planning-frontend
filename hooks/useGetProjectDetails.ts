@@ -1,5 +1,6 @@
 import { api } from "@/lib/api";
 import { project_tab } from "@/lib/types";
+import { EditProjectData } from "@/lib/validation/zod-schema";
 import {
   useQuery,
   useQueryClient,
@@ -9,7 +10,7 @@ import axios from "axios";
 import React from "react";
 
 export type ProjectsResponse = {
-  project: project_tab;
+  project: EditProjectData;
 };
 
 export const fetchProject = async (
@@ -24,11 +25,10 @@ export const fetchProject = async (
 const useGetProjectDetails = (
   projectId: number,
 ): UseQueryResult<ProjectsResponse> => {
-
   //get data from cached first
   const queryClient = useQueryClient();
   let getCashedDate;
-  getCashedDate = queryClient.getQueriesData<{ projects: project_tab[] }>({
+  getCashedDate = queryClient.getQueriesData<{ projects: EditProjectData[] }>({
     queryKey: ["project-list"],
     exact: false,
   });
