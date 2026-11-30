@@ -265,7 +265,7 @@ const AddProjectForm = () => {
             />
           </Field>
         </div>
-        //makuent table here
+        {/* //makuent table here */}
         <div className=" rounded-md border">
           <Table className="w-full">
             <TableHeader>
@@ -360,7 +360,7 @@ const AddProjectForm = () => {
         <Button disabled={addProject.isPending} type="submit">
           حفظ
         </Button>
-        <Button className="w-full" variant={"link"}>
+        <Button className="w-full" variant={"destructive"}>
           <Link href={"/"}>الغاء</Link>
         </Button>
       </form>

@@ -395,7 +395,7 @@ const ProjectEditForm = ({ project }: Props) => {
           </Button>
         </div>
         <Button type="submit">حفظ</Button>
-        <Button className="w-full" variant={"link"}>
+        <Button className="w-full" variant={"destructive"}>
           <Link href={"/"}>الغاء</Link>
         </Button>
       </form>

@@ -19,7 +19,7 @@ const Links = () => {
         <Button
           variant="navlink"
           nativeButton={false}
-          render={<Link href="/" />}
+          render={<Link href="/makawenat" />}
         >
           المكونات
         </Button>

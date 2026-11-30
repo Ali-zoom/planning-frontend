@@ -27,6 +27,10 @@ const ProjectsData = ({ search, setSearch }: Props) => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [debouncedSearch, setDebouncedSearch] = useState<string>(search);
+
+  const { data, isPending, isError, error, isFetching } =
+    useGetProjectsPagination(currentPage, limit, debouncedSearch);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -48,11 +52,9 @@ const ProjectsData = ({ search, setSearch }: Props) => {
         { limit: limit, page: nextPage, search: debouncedSearch },
       ],
       queryFn: () => fetchProjects(nextPage, limit, debouncedSearch),
+      staleTime: 1000 * 60 * 60,
     });
-  }, [search, currentPage, queryClient]);
-
-  const { data, isPending, isError, error, isFetching } =
-    useGetProjectsPagination(currentPage, limit, debouncedSearch);
+  }, [data, debouncedSearch, currentPage, queryClient]);
 
   function goToPage(page: number) {
     if (page < 1) return;
@@ -60,10 +62,10 @@ const ProjectsData = ({ search, setSearch }: Props) => {
     setCurrentPage(page);
   }
 
-  if (isPending) return <p>Loading projects...</p>;
+  if (isPending) return <p> جار تحميل المكونات</p>;
 
   if (isError) {
-    return <p className="text-red-500">{error.message}</p>;
+    return <p className="text-red-500">خطا في تحميل المكونات</p>;
   }
 
   const { projects, totalProjects, totalPages } = data;

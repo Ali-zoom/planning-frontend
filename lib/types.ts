@@ -1,4 +1,3 @@
-import { number } from "motion";
 
 export type project_tab = {
   proID: number;
