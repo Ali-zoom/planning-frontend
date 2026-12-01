@@ -36,7 +36,7 @@ const useGetProjectDetails = (
   const project = getCashedDate
     .flatMap(([_, data]) => data?.projects ?? [])
     .find((project) => project.proID === projectId);
-  // console.log("hi from cached data", project);
+   console.log("hi from projects cached data", project);
 
   const query = useQuery({
     queryKey: ["project", { projectId }],

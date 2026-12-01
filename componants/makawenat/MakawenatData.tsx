@@ -82,7 +82,7 @@ const MakawenatData = ({ search, setSearch }: Props) => {
             <Link
               key={makawen.mukwenID}
               href={{
-                pathname: `/project-details/${makawen.mukwenID}`,
+                pathname: `/makawenat-details/${makawen.mukwenID}`,
               }}
             >
               <MakawenatCard
