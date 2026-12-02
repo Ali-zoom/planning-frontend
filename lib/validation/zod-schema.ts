@@ -158,6 +158,7 @@ export const MakawenatSchema = z.object({
    motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
    motabaa_Maly: z.array(MotabaaMalySchema).optional(),
    motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
+  projects: EditProjectSchema
 })
 
 // export type makwenat_tab = {

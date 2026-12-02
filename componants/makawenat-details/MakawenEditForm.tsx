@@ -24,399 +24,330 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { AddMakwenatDialog } from "./AddMakwenatDialog";
 import { PlusCircleIcon } from "lucide-react";
 import { EditMakwenatDialog } from "../new-project/EditMakwenatDialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import useEditProject from "@/hooks/useEditProject";
 import { toast } from "@/components/ui/toast";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface Props {
   makawen: MakawenatType;
 }
 
 const MakawenEditForm = ({ makawen }: Props) => {
-//   const {
-//     register,
-//     handleSubmit,
-//     setError,
-//     control,
-//     getValues,
-//     reset,
+  const {
+    register,
+    handleSubmit,
+    setError,
+    control,
+    getValues,
+    reset,
 
-//     formState: { errors },
-//   } = useForm<MakawenatType>({
-//     mode: "onChange",
-//     resolver: zodResolver(MakawenatSchema),
-//     defaultValues: {
+    formState: { errors },
+  } = useForm<MakawenatType>({
+    mode: "onChange",
+    resolver: zodResolver(MakawenatSchema),
+    defaultValues: {
 
-// mukwenID: makawen.mukwenID,
-// projectID: makawen.projectID,
-// mukwenName: makawen.mukwenName,
-// KulfaTotal: makawen.KulfaTotal,
-// txtehala: makawen.txtehala,
-// txtcompany: makawen.txtcompany,
-// txtakedNumber: makawen.txtakedNumber,
-// dtakedDate: makawen.dtakedDate,
-// txtContractName: makawen.txtContractName,
-// txtMobashraDate:   makawen.txtMobashraDate
-//             ? makawen.txtMobashraDate.split("/").reverse().join("-")
-//             : "",
-// txtnotes: makawen.txtnotes,
-// motabaa_fanya: makawen.motabaa_fanya,
-// motabaa_Maly: makawen.motabaa_Maly,
-// motabaa_Qanwn: makawen.motabaa_Qanwn,
-//     },
-//   });
+mukwenID: makawen.mukwenID,
+projectID: makawen.projectID,
+mukwenName: makawen.mukwenName,
+KulfaTotal: makawen.KulfaTotal,
+txtehala: makawen.txtehala,
+txtcompany: makawen.txtcompany,
+txtakedNumber: makawen.txtakedNumber,
+dtakedDate: makawen.dtakedDate ? makawen.dtakedDate.split("/").reverse().join("-") : "",
+txtContractName: makawen.txtContractName,
+txtMobashraDate:   makawen.txtMobashraDate
+            ? makawen.txtMobashraDate.split("/").reverse().join("-")
+            : "",
+txtnotes: makawen.txtnotes,
+motabaa_fanya: makawen.motabaa_fanya,
+motabaa_Maly: makawen.motabaa_Maly,
+motabaa_Qanwn: makawen.motabaa_Qanwn,
+projects: makawen.projects,
+    },
+  });
 
 
 
      
   
 
-//   const { fields, append, update, remove } = useFieldArray({
-//     control,
-//     name: "motabaa_fanya",
-//   });
-//   const [openMakwenat, setOpenMakwenat] = useState(false);
-//   const [openEdit, setOpenEdit] = useState(false);
-//   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-//   const [editingData, setEditingData] = useState<AddMakawenatData | null>(null);
+  const { fields, append, update, remove } = useFieldArray({
+    control,
+    name: "motabaa_fanya",
+  });
+  const [openMakwenat, setOpenMakwenat] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [editingData, setEditingData] = useState<MakawenatType | null>(null);
 
-//   //editin functions
-//   const handleEditClick = (index: number) => {
-//     const rowData = getValues(`makwenat.${index}`);
-//     if (!rowData) return;
+  //editin functions
+  // const handleEditClick = (index: number) => {
+  //   const rowData = getValues(`makwenat.${index}`);
+  //   if (!rowData) return;
 
-//     setEditingIndex(index);
-//     setEditingData(rowData);
-//     setOpenEdit(true);
-//   };
+  //   setEditingIndex(index);
+  //   setEditingData(rowData);
+  //   setOpenEdit(true);
+  // };
 
-//   const handleEditSave = (data: AddMakawenatData) => {
-//     if (editingIndex !== null) update(editingIndex, data);
-//   };
+  const handleEditSave = (data: MakawenatType) => {
+    // if (editingIndex !== null) update(editingIndex, data);
+  };
 
-//   const onInvalid = (errors: FieldErrors<AddMakawenatData>) => {
-//     console.log("Validation errors:", errors);
+  const onInvalid = (errors: FieldErrors<MakawenatType>) => {
+    console.log("Validation errors:", errors);
 
-//     Object.entries(errors).forEach(([field, error]) => {
-//       console.log(`${field}: ${error?.message}`);
-//     });
-//   };
+    Object.entries(errors).forEach(([field, error]) => {
+      console.log(`${field}: ${error?.message}`);
+    });
+  };
 
-//   const queryClient = useQueryClient();
-//   const router = useRouter();
-//   const editProject = useEditProject();
-//   const onSubmit = async (data: EditProjectData) => {
-//     // console.log("data ========", data);
-//     // console.log("data makwenat ========", data.makwenat);
-//     editProject.mutate(
-//       { id: project.proID, data },
-//       {
-//         onSuccess: () => {
-//           queryClient.invalidateQueries({
-//             queryKey: ["project-list"],
-//             exact: false,
-//           });
-//           toast.add({
-//             type: "success",
-//             description: "تم تعديل المشروع بنجاح",
-//           });
-//           reset();
-//           router.push("/");
-//         },
-//         onError: (error) => {
-//           toast.add({
-//             type: "error",
-//             description: "خطأ في تعديل المشروع ",
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  // const editProject = useEditProject();
+  const onSubmit = async (data: MakawenatType) => {
+    // console.log("data ========", data);
+    // console.log("data makwenat ========", data.makwenat);
+    // // editProject.mutate(
+    //   { id: project.proID, data },
+    //   {
+    //     onSuccess: () => {
+    //       queryClient.invalidateQueries({
+    //         queryKey: ["project-list"],
+    //         exact: false,
+    //       });
+    //       toast.add({
+    //         type: "success",
+    //         description: "تم تعديل المشروع بنجاح",
+    //       });
+    //       reset();
+    //       router.push("/");
+    //     },
+    //     onError: (error) => {
+    //       toast.add({
+    //         type: "error",
+    //         description: "خطأ في تعديل المشروع ",
 
-//             priority: "high",
-//           });
-//         },
-//       },
-//     );
-//   };
+    //         priority: "high",
+    //       });
+    //     },
+    //   },
+    // );
+  };
 
-//   const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-//   return (
-//     <section>
-//       <form
-//         onSubmit={handleSubmit(onSubmit, onInvalid)}
-//         className="flex flex-col gap-y-5"
-//       >
-//         {/* //tabweeb */}
-//         <div className="flex  items-center gap-x-5 ">
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="esthmar">الاستثمار</FieldLabel>
-//             <Input
-//               className="hide-arrows"
-//               id="esthmar"
-//               type="number"
-//               {...register("Estethmar")}
-//               aria-invalid={!!errors.Estethmar}
-//             />
-//             {/* <FieldDescription className="absolute top-full text-destructive">
-//               {errors.Estethmar?.message}
-//             </FieldDescription> */}
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="bab">الباب</FieldLabel>
-//             <Input
-//               className="hide-arrows"
-//               id="bab"
-//               type="number"
-//               defaultValue={52}
-//               {...register("Bab")}
-//               aria-invalid={!!errors.Bab}
-//             />
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="keshem">القسم</FieldLabel>
-//             <Input
-//               id="keshem"
-//               type="number"
-//               className="hide-arrows"
-//               {...register("Keshem")}
-//               aria-invalid={!!errors.Keshem}
-//             />
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="qataa">القطاع</FieldLabel>
-//             <Input
-//               id="qataa"
-//               type="number"
-//               className="hide-arrows"
-//               {...register("Qataa")}
-//               aria-invalid={!!errors.Qataa}
-//             />
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="mada">مادة</FieldLabel>
-//             <Input
-//               id="mada"
-//               type="number"
-//               className="hide-arrows"
-//               {...register("Mada")}
-//               aria-invalid={!!errors.Mada}
-//             />
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="nawaa">النوع</FieldLabel>
-//             <Input
-//               id="nawaa"
-//               type="number"
-//               className="hide-arrows"
-//               {...register("Nawaa")}
-//               aria-invalid={!!errors.Nawaa}
-//             />
-//           </Field>
-//           <Field className="w-full max-w-16 relative">
-//             <FieldLabel htmlFor="tasalsel">التسلسل</FieldLabel>
-//             <Input
-//               id="tasalsel"
-//               type="number"
-//               className="hide-arrows"
-//               {...register("Tasalsl")}
-//               aria-invalid={!!errors.Tasalsl}
-//             />
-//           </Field>
-//         </div>
-//         {/* //project name */}
-//         <div className="flex">
-//           <Field className="w-full relative">
-//             <FieldLabel htmlFor="proName">اسم المشروع</FieldLabel>
+  return (
+    <section>
+      <form
+          onSubmit={handleSubmit(onSubmit, onInvalid)}
+          className="space-y-4"
+        >
 
-//             <Textarea
-//               id="proName"
-//               placeholder="اسم المشروع"
-//               {...register("proname")}
-//               aria-invalid={!!errors.proname}
-//             />
-//             {/* <FieldDescription className="absolute top-full text-destructive text-xs font-semibold">
-//               {errors.proname?.message}
-//             </FieldDescription> */}
-//           </Field>
-//         </div>
+            {/* //project name */}
+          <div className="flex">
+            <Field className="w-full relative">
+              <FieldLabel htmlFor="proName">اسم المشروع</FieldLabel>
 
-//         {/* //kulaf */}
-//         <div className="flex  items-center gap-x-5 ">
-//           <Field className="relative">
-//             <FieldLabel htmlFor="kulfaEdrag">كلفة الادراج</FieldLabel>
-//             <Input
-//               className="hide-arrows"
-//               id="kulfaEdrag"
-//               type="number"
-//               placeholder="كلفة الادراج"
-//               {...register("KalfaEdrag")}
-//               aria-invalid={!!errors.KalfaEdrag}
-//             />
-//           </Field>
-//           <Field className="relative">
-//             <FieldLabel htmlFor="kulfaHalya">الكلفة الحالية</FieldLabel>
-//             <Input
-//               className="hide-arrows"
-//               id="kulfaHalya"
-//               type="number"
-//               placeholder="الكلفة الحالية"
-//               {...register("currentKulfa")}
-//               aria-invalid={!!errors.currentKulfa}
-//             />
-//           </Field>
-//           <Field className="relative">
-//             <FieldLabel htmlFor="edragYear">سنة الادراج</FieldLabel>
-//             <Input
-//               className="hide-arrows"
-//               id="edragYear"
-//               type="number"
-//               placeholder="سنة الادراج"
-//               {...register("EdragYear")}
-//               aria-invalid={!!errors.EdragYear}
-//             />
-//           </Field>
-//         </div>
+              <Textarea
+                id="proName"
+                placeholder="اسم المشروع"
+                {...register("projects.proname")}
+                aria-invalid={!!errors.projects?.proname}
+              />
+            </Field>
+          </div>
+          {/* //mukawen name */}
+          <div className="flex">
+            <Field className="w-full relative">
+              <FieldLabel htmlFor="mukawenName">اسم المكون</FieldLabel>
 
-//         {/* jeha Mostafeda */}
-//         <div className="flex items-center">
-//           <Field className="relative">
-//             <FieldLabel htmlFor="jehaMostafeda">الجهة المستفيدة</FieldLabel>
-//             <Input
-//               id="jehaMostafeda"
-//               placeholder="الجهة المستفيدة"
-//               type="text"
-//               {...register("Jehamostafed")}
-//               aria-invalid={!!errors.Jehamostafed}
-//             />
-//           </Field>
-//         </div>
+              <Textarea
+                id="mukawenName"
+                placeholder="اسم المكون"
+                {...register("mukwenName")}
+                aria-invalid={!!errors.mukwenName}
+              />
+            </Field>
+          </div>
 
-//         {/* //notes */}
-//         <div className="flex">
-//           <Field className="w-full relative ">
-//             <FieldLabel htmlFor="notes">الملاحظات</FieldLabel>
+          {/* //kulaf */}
+          <div className="flex  items-center gap-x-5 ">
+            <Field className="relative">
+              <FieldLabel htmlFor="kulfaKulea">الكلفة الكلية</FieldLabel>
+              <Input
+                className="hide-arrows"
+                id="kulfaKulea"
+                type="number"
+                placeholder="الكلفة الكلية"
+                {...register("KulfaTotal")}
+                aria-invalid={!!errors.KulfaTotal}
+              />
+            </Field>
+            <Field className="relative">
+              <FieldLabel htmlFor="kulfaEhala">كلفة الاحالة</FieldLabel>
+              <Input
+                className="hide-arrows"
+                id="kulfaEhala"
+                type="number"
+                placeholder="كلفة الاحالة"
+                {...register("txtehala")}
+                aria-invalid={!!errors.txtehala}
+              />
+            </Field>
+          </div>
 
-//             <Textarea
-//               id="notes"
-//               placeholder="الملاحظات"
-//               {...register("notes")}
-//               aria-invalid={!!errors.notes}
-//             />
-//           </Field>
-//         </div>
+          {/* //company name */}
+          <div className="flex">
+            <Field className="relative">
+              <FieldLabel htmlFor="companyName"> اسم الشركة </FieldLabel>
+              <Input
+                className="hide-arrows"
+                id="companyName"
+                type="text"
+                placeholder="اسم الشركة "
+                {...register("txtcompany")}
+                aria-invalid={!!errors.txtcompany}
+              />
+            </Field>
+          </div>
 
-//         <div className=" rounded-md border">
-//           <Table className="w-full">
-//             <TableHeader>
-//               <TableRow>
-//                 <TableHead># </TableHead>
+          {/* //contract number and date */}
+          <div className="flex  items-center gap-x-5 ">
+            <Field className="relative">
+              <FieldLabel htmlFor="contractNo"> رقم العقد</FieldLabel>
+              <Input
+                className="hide-arrows"
+                id="contractNo"
+                type="number"
+                placeholder="رقم العقد"
+                {...register("txtakedNumber")}
+                aria-invalid={!!errors.txtakedNumber}
+              />
+            </Field>
+            <Field className="relative">
+              <FieldLabel htmlFor="contractDate"> تاريخ العقد</FieldLabel>
+              <Input
+                id="contractDate"
+                type="date"
+                placeholder="تاريخ العقد"
+                {...register("dtakedDate")}
+                aria-invalid={!!errors.dtakedDate}
+              />
+            </Field>
 
-//                 <TableHead className="w-200 text-center">اسم المكون</TableHead>
-//                 <TableHead className="text-center">الشركة </TableHead>
-//                 <TableHead className="w-50 text-center">الإجراءات</TableHead>
-//               </TableRow>
-//             </TableHeader>
+            <Field className="relative">
+              <FieldLabel htmlFor="mubashraDate"> تاريخ المباشرة</FieldLabel>
+              <Input
+                id="mubashraDate"
+                type="date"
+                placeholder="تاريخ المباشرة"
+                {...register("txtMobashraDate")}
+                aria-invalid={!!errors.txtMobashraDate}
+              />
+            </Field>
+          </div>
 
-//             {/* <TableBody {...register("makwenat")}>
-//                      {makwenat.length === 0 ? (
-//                        <TableRow>
-//                          <TableCell colSpan={2} className="text-center">
-//                            No users found.
-//                          </TableCell>
-//                        </TableRow>
-//                      ) : (
-//                        users.map((user: User) => (
-//                          <TableRow key={user.id}>
-//                            <TableCell>{user.name ?? "—"}</TableCell>
-//                            <TableCell>{user.email}</TableCell>
-//                          </TableRow>
-//                        ))
-//                      )}
-//                    </TableBody> */}
-//             <TableBody>
-//               {fields.length === 0 ? (
-//                 <TableRow>
-//                   <TableCell
-//                     colSpan={4}
-//                     className="text-center text-muted-foreground"
-//                   >
-//                     لا توجد مكونات
-//                   </TableCell>
-//                 </TableRow>
-//               ) : (
-//                 fields.map((field, index) => (
-//                   <TableRow className="" key={field.id}>
-//                     <TableCell>
-//                       <label htmlFor="">{index + 1}</label>
-//                     </TableCell>
-//                     <TableCell className="w-120">
-//                       <Input
-//                         readOnly
-//                         {...register(`makwenat.${index}.mukwenName`)}
-//                         aria-invalid={!!errors.makwenat?.[index]?.mukwenName}
-//                       />
-//                     </TableCell>
+          {/* contract namr */}
+          <div className="flex">
+            <Field className="relative">
+              <FieldLabel htmlFor="contractName"> اسم العقد</FieldLabel>
+              <Input
+                id="contractName"
+                type="text"
+                placeholder="اسم العقد"
+                {...register("txtContractName")}
+                aria-invalid={!!errors.txtContractName}
+              />
+            </Field>
+          </div>
 
-//                     <TableCell className="w-80">
-//                       <Input
-//                         readOnly
-//                         {...register(`makwenat.${index}.txtcompany`)}
-//                         aria-invalid={!!errors.makwenat?.[index]?.txtcompany}
-//                       />
-//                     </TableCell>
+          {/* //note */}
+          <div className="flex">
+            <Field className="w-full relative">
+              <FieldLabel htmlFor="notess">الملاحظات </FieldLabel>
 
-//                     <TableCell className="  flex items-center justify-center gap-x-2">
-//                       <Button
-//                         type="button"
-//                         size="sm"
-//                         variant="outline"
-//                         onClick={() => handleEditClick(index)}
-//                       >
-//                         تعديل
-//                       </Button>
-//                       <Button
-//                         type="button"
-//                         size="sm"
-//                         variant="destructive"
-//                         onClick={() => remove(index)}
-//                       >
-//                         حذف
-//                       </Button>
-//                     </TableCell>
-//                   </TableRow>
-//                 ))
-//               )}
-//             </TableBody>
-//           </Table>
-//           <Button
-//             className="p-4"
-//             type="button"
-//             onClick={() => setOpenMakwenat(true)}
-//           >
-//             <PlusCircleIcon />
-//           </Button>
-//         </div>
-//         <Button type="submit">حفظ</Button>
-//         <Button className="w-full" variant={"destructive"}>
-//           <Link href={"/"}>الغاء</Link>
-//         </Button>
-//       </form>
-//       <AddMakwenatDialog
-//         open={openMakwenat}
-//         onOpenChange={setOpenMakwenat}
-//         onAdd={(data) => append(data)}
-//       />
+              <Textarea
+                id="notess"
+                placeholder="الملاحظات "
+                {...register("txtnotes")}
+                aria-invalid={!!errors.txtnotes}
+              />
+            </Field>
+          </div>
 
-//       <EditMakwenatDialog
-//         open={openEdit}
-//         onOpenChange={setOpenEdit}
-//         data={editingData}
-//         onSave={handleEditSave}
-//       />
-//     </section>
-//   );
-// };
+            {/* <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              إلغاء
+            </Button> */}
+
+            <Button type="submit">حفظ </Button>
+        </form>
+      
+
+{/* accordion */}
+<Card className="w-full p-4 my-4 ">
+  <CardHeader>
+        <CardTitle className="text-lg font-semibold">متابعة المشروع:</CardTitle>
+        <CardDescription>
+          متابعة المشروع من حيث المتابعة الفنية والمالية والقانونية
+        </CardDescription>
+      </CardHeader>
+<Accordion defaultValue={["shipping"]} className="w-full ">
+      <AccordionItem value="shipping">
+        <AccordionTrigger className="text-md font-semibold">
+          المتابعة الفنية
+        </AccordionTrigger>
+        <AccordionContent>
+          We offer standard (5-7 days), express (2-3 days), and overnight
+          shipping. Free shipping on international orders.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger className="text-md font-semibold">
+          المتابعة القانونية
+        </AccordionTrigger>
+        <AccordionContent>
+          Returns accepted within 30 days. Items must be unused and in original
+          packaging. Refunds processed within 5-7 business days.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="support">
+        <AccordionTrigger className="text-md font-semibold">
+          المتابعة المالية
+        </AccordionTrigger>
+        <AccordionContent>
+          Reach us via email, live chat, or phone. We respond within 24 hours
+          during business days.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+    </Card>
+      {/* <AddMakwenatDialog
+        open={openMakwenat}
+        onOpenChange={setOpenMakwenat}
+        onAdd={(data) => append(data)}
+      />
+
+      <EditMakwenatDialog
+        open={openEdit}
+        onOpenChange={setOpenEdit}
+        data={editingData}
+        onSave={handleEditSave}
+      /> */}
+    </section>
+  );
+};
 
 export default MakawenEditForm;
 
