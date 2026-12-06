@@ -119,6 +119,19 @@ export const MotabaaFanyaSchema = z.object({
 
 })
 
+export const AddMotabaaFanyaSchema = z.object({
+    bookNumber:z.string().nullish().optional(),
+    bookDate:z.string().nullish().optional(),
+    engazFany:z.string().min(1,{message:"*"}),
+    engazMokhatat:z.string().min(1,{message:"*"}),
+    mokef:z.string().min(1,{message:"*"}),
+    notes:z.string().nullish().optional(),
+    nesbatEnheraf:z.string().nullish().optional(),
+    txtEstelamDate:z.string().nullish().optional(),
+
+})
+
+
 export const MotabaaMalySchema =z.object( {
   motabaaMalyID:z.number() ,
   mokawenID: z.number(),
@@ -229,4 +242,8 @@ export type MakawenatType = z.infer<typeof MakawenatSchema>;
 export type  MotabaaFanyaType= z.infer<typeof MotabaaFanyaSchema>;
 export type  MotabaaMalyType= z.infer<typeof MotabaaMalySchema>;
 export type  MotabaaQanwnyType= z.infer<typeof MotabaaQanwnySchema>;
+
+
+export type  AddMotabaaFanyaType= z.infer<typeof AddMotabaaFanyaSchema>;
+
 

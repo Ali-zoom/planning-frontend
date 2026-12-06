@@ -19,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import {
   AddMakawenatData,
   AddMakwenatSchema,
-  makwenatSchema,
 } from "@/lib/validation/zod-schema";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
