@@ -142,6 +142,14 @@ export const MotabaaMalySchema =z.object( {
   notes: z.string().optional(),
 });
 
+export const AddMotabaaMalySchema =z.object( {
+  SanadNumber: z.string().min(1,{message:"*"}),
+  SanadDate: z.string().min(1,{message:"*"}),
+  SanadType: z.string().min(1,{message:"*"}),
+  MablagMasrof: z.string().min(1,{message:"*"}),
+  notes: z.string().nullish().optional(),
+});
+
 export const MotabaaQanwnySchema =z.object( {
   motabaaQanwneyaID: z.number(),
   mokawenID: z.number(),
@@ -152,6 +160,18 @@ export const MotabaaQanwnySchema =z.object( {
   txtModa: z.string(),
   txtnotes: z.string(),
   txtMablagEstehdath: z.string()
+});
+
+export const AddMotabaaQanwnySchema =z.object( {
+  
+  txtMulhekName: z.string().min(1,{message:"*"}),
+  dtBookDate:z. string().min(1,{message:"*"}),
+  txtBookNumber: z.string().min(1,{message:"*"}),
+  txtMablag: z.string().nullish() .optional(),
+    txtMablagEstehdath: z.string().nullish().optional(),
+
+  txtModa: z.string().nullish().optional(),
+  txtnotes: z.string().nullish().optional(),
 });
 
 export const MakawenatSchema = z.object({
@@ -245,5 +265,7 @@ export type  MotabaaQanwnyType= z.infer<typeof MotabaaQanwnySchema>;
 
 
 export type  AddMotabaaFanyaType= z.infer<typeof AddMotabaaFanyaSchema>;
+export type  AddMotabaaQanwnyType= z.infer<typeof AddMotabaaQanwnySchema>;
+export type  AddMotabaaMalyaType= z.infer<typeof AddMotabaaMalySchema>;
 
 

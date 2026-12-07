@@ -159,13 +159,17 @@ export function AddMutabaFanyaDialog({
 
 
 
-            <Field className=" relative">
-              <FieldLabel htmlFor="txtEstelamDate">تاريخ الاستلام</FieldLabel>
+         
 
-              <input
+
+               <Field className="relative">
+              <FieldLabel htmlFor="txtEstelamDate">تاريخ الاستلام</FieldLabel>
+              <Input
               type="date"
+                className=""
                 id="txtEstelamDate"
-                placeholder="تاريخ الاستلام"
+               
+               placeholder="تاريخ الاستلام"
                 {...addMutabaFanyaRegister("txtEstelamDate")}
                 aria-invalid={!!addMutabaFanyaErrors.txtEstelamDate}
               />

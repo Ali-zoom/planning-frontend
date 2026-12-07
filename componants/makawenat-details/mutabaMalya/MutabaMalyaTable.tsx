@@ -1,0 +1,170 @@
+
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { MakawenatType } from "@/lib/validation/zod-schema";
+import { DeleteIcon, Edit, PlusCircleIcon, Trash } from "lucide-react";
+import React, { useState } from "react";
+import { Control, Controller, useFieldArray } from "react-hook-form";
+import { AddMutabaMalyaDialog } from "./AddMutabaMalyaDialog";
+
+type Props = {
+  control: Control<MakawenatType>;
+};
+
+const MutabaMalyaTable = ({ control }: Props) => {
+  const {
+    fields: motabaaMalyaFields,
+    remove: removeMotabaaMalya,
+    append: appendMotabaaMalya,
+  } = useFieldArray({
+    control,
+    name: "motabaa_Maly",
+  });
+
+  const [openMutabaMalyaDialog, setOpenMutabaMalyaDialog] = useState(false);
+  // const [openEdit, setOpenEdit] = useState(false);
+  // const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  // const [editingData, setEditingData] = useState<AddMakawenatData | null>(null);
+
+  return (
+    <div className="rounded-md border">
+      <Table className="w-full">
+        <TableHeader>
+          <TableRow>
+            <TableHead># </TableHead>
+            <TableHead className="text-center">رقم الكتاب </TableHead>
+            <TableHead className=" text-center">تاريخ الكتاب</TableHead>
+            <TableHead className=" text-center">اسم ملحق العقد</TableHead>
+            <TableHead className=" text-center">العمليات</TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>
+          {motabaaMalyaFields.length === 0 ? (
+            <TableRow>
+              <TableCell
+                colSpan={5}
+                className="text-center text-muted-foreground"
+              >
+                لاتوجد بيانات متابعة مالية.
+              </TableCell>
+            </TableRow>
+          ) : (
+            motabaaMalyaFields.map((field, index) => (
+              <TableRow className="text-center" key={field.id}>
+                <TableCell>{index + 1}</TableCell>
+
+                <TableCell className="">
+                  <Controller
+                    control={control}
+                    name={`motabaa_Maly.${index}.SanadNumber`}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Input
+                        className="text-center"
+                        readOnly
+                        {...controllerField}
+                        value={controllerField.value ?? ""}
+                        aria-invalid={fieldState.invalid}
+                      />
+                    )}
+                  />
+                </TableCell>
+
+                <TableCell className="">
+                  <Controller
+                                      control={control}
+                                      name={`motabaa_Maly.${index}.SanadDate`}
+                                      render={({ field: controllerField, fieldState }) => (
+                                        <input type="date"
+                                          className="text-center"
+                                          readOnly
+                                          {...controllerField}
+                                          value={
+                                            controllerField.value instanceof Date
+                                              ? controllerField.value.toISOString().slice(0, 10)
+                                              : controllerField.value ?? ""
+                                          }
+                                          aria-invalid={fieldState.invalid}
+                                        />
+                                      )}
+                  />
+                </TableCell>
+
+                <TableCell className="">
+               
+
+
+                  <Controller
+                    control={control}
+                    name={`motabaa_Maly.${index}.SanadType`}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Input
+                        className="text-center"
+                        readOnly
+                        {...controllerField}
+                        value={controllerField.value ?? ""}
+                        aria-invalid={fieldState.invalid}
+                      />
+                    )}
+                  />
+                </TableCell>
+
+                <TableCell className="  flex items-center justify-center gap-x-2">
+                  {/* <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      //  onClick={() => handleEditClick(index)}
+                    >
+                      <Edit className="h-4 w-4" />
+                    </Button> */}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => removeMotabaaMalya(index)}
+                  >
+                    <Trash className="h-4 w-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+      <Button
+        className="p-4"
+        type="button"
+        onClick={() => setOpenMutabaMalyaDialog(true)}
+      >
+        <PlusCircleIcon />
+      </Button>
+
+      <AddMutabaMalyaDialog
+        open={openMutabaMalyaDialog}
+        onOpenChange={setOpenMutabaMalyaDialog}
+        onAdd={(data) =>
+          appendMotabaaMalya({
+            ...data,
+            motabaaMalyID: 0,
+            mokawenID: 0,
+            SanadDate: new Date(data.SanadDate),
+            notes: data.notes ?? undefined,
+          })
+        }
+      />
+    </div>
+  );
+};
+
+export default MutabaMalyaTable;

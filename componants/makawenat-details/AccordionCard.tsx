@@ -4,6 +4,8 @@ import {  MakawenatType } from '@/lib/validation/zod-schema';
 import { Control, useFieldArray } from 'react-hook-form';
 import MutabaFanyaTable from './mutabafanya/MutabaFanyaTable';
 import { AddMutabaFanyaDialog } from './mutabafanya/AddMutabaFanyaDialog';
+import MutabaQanwnyaTable from './mutabaQanwnya/MutabaQanwnyaTable';
+import MutabaMalyaTable from './mutabaMalya/MutabaMalyaTable';
 
 
 type Props = {
@@ -57,8 +59,7 @@ const AccordionCard = ({ control }: Props) => {
           المتابعة القانونية
         </AccordionTrigger>
         <AccordionContent>
-          Returns accepted within 30 days. Items must be unused and in original
-          packaging. Refunds processed within 5-7 business days.
+         <MutabaQanwnyaTable control={control} />
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="support">
@@ -66,8 +67,7 @@ const AccordionCard = ({ control }: Props) => {
           المتابعة المالية
         </AccordionTrigger>
         <AccordionContent>
-          Reach us via email, live chat, or phone. We respond within 24 hours
-          during business days.
+         <MutabaMalyaTable control={control} />
         </AccordionContent>
       </AccordionItem>
     </Accordion>

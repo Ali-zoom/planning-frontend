@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -125,14 +126,14 @@ const MutabaFanyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="  flex items-center justify-center gap-x-2">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    //  onClick={() => handleEditClick(index)}
-                  >
-                    <Edit className="h-4 w-4" />
-                  </Button>
+                    {/* <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      //  onClick={() => handleEditClick(index)}
+                    >
+                      <Edit className="h-4 w-4" />
+                    </Button> */}
                   <Button
                     type="button"
                     size="sm"
