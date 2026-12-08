@@ -106,8 +106,8 @@ export type AddMakawenatData = z.infer<typeof AddMakwenatSchema>;
 
 // ============ makawenat =====================
 export const MotabaaFanyaSchema = z.object({
-  motabaaMalyID:z.number(),
-    mokawenID: z.number(),
+  // motabaaMalyID:z.number(),
+  //   mokawenID: z.number(),
     bookNumber:z.string().nullish().optional(),
     bookDate:z.string().nullish().optional(),
     engazFany:z.string().min(1,{message:"*"}),
@@ -120,8 +120,8 @@ export const MotabaaFanyaSchema = z.object({
 })
 
 export const AddMotabaaFanyaSchema = z.object({
-    bookNumber:z.string().nullish().optional(),
-    bookDate:z.string().nullish().optional(),
+    bookNumber:z.string().min(1,{message:"*"}),
+    bookDate:z.string().min(1,{message:"*"}),
     engazFany:z.string().min(1,{message:"*"}),
     engazMokhatat:z.string().min(1,{message:"*"}),
     mokef:z.string().min(1,{message:"*"}),
@@ -133,10 +133,10 @@ export const AddMotabaaFanyaSchema = z.object({
 
 
 export const MotabaaMalySchema =z.object( {
-  motabaaMalyID:z.number() ,
-  mokawenID: z.number(),
+  // motabaaMalyID:z.number() ,
+  // mokawenID: z.number(),
   SanadNumber: z.string(),
-  SanadDate: z.date().optional(),
+  SanadDate: z.string().nullish().optional(),
   SanadType: z.string(),
   MablagMasrof: z.string().optional(),
   notes: z.string().optional(),
@@ -151,8 +151,8 @@ export const AddMotabaaMalySchema =z.object( {
 });
 
 export const MotabaaQanwnySchema =z.object( {
-  motabaaQanwneyaID: z.number(),
-  mokawenID: z.number(),
+  // motabaaQanwneyaID: z.number(),
+  // mokawenID: z.number(),
   txtMulhekName: z.string(),
   dtBookDate:z. string(),
   txtBookNumber: z.string(),
@@ -162,14 +162,12 @@ export const MotabaaQanwnySchema =z.object( {
   txtMablagEstehdath: z.string()
 });
 
-export const AddMotabaaQanwnySchema =z.object( {
-  
-  txtMulhekName: z.string().min(1,{message:"*"}),
-  dtBookDate:z. string().min(1,{message:"*"}),
-  txtBookNumber: z.string().min(1,{message:"*"}),
-  txtMablag: z.string().nullish() .optional(),
-    txtMablagEstehdath: z.string().nullish().optional(),
-
+export const AddMotabaaQanwnySchema = z.object({
+  txtMulhekName: z.string().min(1, { message: "*" }),
+  dtBookDate: z.string().min(1, { message: "*" }),
+  txtBookNumber: z.string().min(1, { message: "*" }),
+  txtMablag: z.string().nullish().optional(),
+  txtMablagEstehdath: z.string().nullish().optional(),
   txtModa: z.string().nullish().optional(),
   txtnotes: z.string().nullish().optional(),
 });

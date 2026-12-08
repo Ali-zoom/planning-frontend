@@ -84,24 +84,7 @@ makawen.motabaa_fanya?.map((item) => ({
   });
 
   
-  const [openMakwenat, setOpenMakwenat] = useState(false);
-  const [openEdit, setOpenEdit] = useState(false);
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [editingData, setEditingData] = useState<MakawenatType | null>(null);
-
-  //editin functions
-  // const handleEditClick = (index: number) => {
-  //   const rowData = getValues(`makwenat.${index}`);
-  //   if (!rowData) return;
-
-  //   setEditingIndex(index);
-  //   setEditingData(rowData);
-  //   setOpenEdit(true);
-  // };
-
-  const handleEditSave = (data: MakawenatType) => {
-    // if (editingIndex !== null) update(editingIndex, data);
-  };
+  
 
   const onInvalid = (errors: FieldErrors<MakawenatType>) => {
     console.log("Validation errors:", errors);
@@ -115,7 +98,7 @@ makawen.motabaa_fanya?.map((item) => ({
   const router = useRouter();
   // const editProject = useEditProject();
   const onSubmit = async (data: MakawenatType) => {
-    // console.log("data ========", data);
+     console.log("data ========", data);
     // console.log("data makwenat ========", data.makwenat);
     // // editProject.mutate(
     //   { id: project.proID, data },

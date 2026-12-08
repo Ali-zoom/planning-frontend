@@ -81,22 +81,21 @@ const MutabaMalyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="">
+                
+
                   <Controller
-                                      control={control}
-                                      name={`motabaa_Maly.${index}.SanadDate`}
-                                      render={({ field: controllerField, fieldState }) => (
-                                        <input type="date"
-                                          className="text-center"
-                                          readOnly
-                                          {...controllerField}
-                                          value={
-                                            controllerField.value instanceof Date
-                                              ? controllerField.value.toISOString().slice(0, 10)
-                                              : controllerField.value ?? ""
-                                          }
-                                          aria-invalid={fieldState.invalid}
-                                        />
-                                      )}
+                    control={control}
+                    name={`motabaa_Maly.${index}.SanadDate`}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Input
+                      type="date"
+                        className="text-center"
+                        readOnly
+                        {...controllerField}
+                        value={controllerField.value ?? ""}
+                        aria-invalid={fieldState.invalid}
+                      />
+                    )}
                   />
                 </TableCell>
 
@@ -156,9 +155,7 @@ const MutabaMalyaTable = ({ control }: Props) => {
         onAdd={(data) =>
           appendMotabaaMalya({
             ...data,
-            motabaaMalyID: 0,
-            mokawenID: 0,
-            SanadDate: new Date(data.SanadDate),
+            SanadDate: data.SanadDate?data.SanadDate.split("/").reverse().join("-"):"" ,
             notes: data.notes ?? undefined,
           })
         }
