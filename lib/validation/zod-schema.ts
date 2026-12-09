@@ -192,68 +192,26 @@ export const MakawenatSchema = z.object({
   projects: EditProjectSchema
 })
 
-// export type makwenat_tab = {
-//   mukwenID: number;
-//   projectID: number;
-//   mukwenName?: string;
-//   KulfaTotal?: string;
-//   txtehala?: string;
-//   txtcompany?: string;
-//   txtakedNumber?: string;
-//   dtakedDate?: string;
-//   txtnotes?: string;
-//   muda?: string;
-//   txtLocation?: string;
-//   txtContractName?: string;
-//   txtMobashraDate?: string;
-//   txtMokemName?: string;
-//   txtMobile?: string;
-//   imageData?: string;
-//   motabaa_fanya: motabaa_fanya_tab[];
-//   motabaa_Maly: motabaa_Maly_tab[];
-//   motabaa_Qanwn: motabaa_Qanwny_tab[];
-// };
 
-// export type motabaa_fanya_tab = {
-//   motabaaFanyID: number;
-//   proID?: number;
-//   mokawenID: number;
-//   bookNumber?: string;
-//   bookDate?: string;
-//   engazFany?: string;
-//   engazMokhatat?: string;
-//   mokef?: string;
-//   notes?: string;
-//   nesbatEnheraf?: string;
-//   txtEstelamDate?: string;
-// };
+export const EditMakawenatSchema = z.object({
 
 
-// export type motabaa_Maly_tab = {
-//   motabaaMalyID: number;
-//   proID?: number;
-//   mokawenID: number;
-//   SanadNumber?: string;
-//   SanadDate?: Date;
-//   SanadType?: string;
-//   MablagMasrof?: string;
-//   notes?: string;
-// };
+  mukwenName: z.string().min(1, { message: "*" }),
+  KulfaTotal: z.string().min(1, { message: "*" }),
+  txtehala: z.string().min(1, { message: "*" }),
+  txtcompany: z.string().nullish().optional(),
+  txtakedNumber: z.string().nullish().optional(),
+  dtakedDate: z.string().nullish().optional(),
+  txtContractName: z.string().nullish().optional(),
+  txtMobashraDate: z.string().nullish().optional(),
+  txtnotes: z.string().optional(),
+
+   motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
+   motabaa_Maly: z.array(MotabaaMalySchema).optional(),
+   motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
+})
 
 
-
-// export type motabaa_Qanwny_tab = {
-//   motabaaQanwneyaID: number;
-//   proID?: number;
-//   mokawenID: number;
-//   txtMulhekName?: string;
-//   dtBookDate?: string;
-//   txtBookNumber?: string;
-//   txtMablag?: string;
-//   txtModa?: string;
-//   txtnotes?: string;
-//   txtMablagEstehdath?: string;
-// };
 
 
 export type MakawenatType = z.infer<typeof MakawenatSchema>;
@@ -265,5 +223,6 @@ export type  MotabaaQanwnyType= z.infer<typeof MotabaaQanwnySchema>;
 export type  AddMotabaaFanyaType= z.infer<typeof AddMotabaaFanyaSchema>;
 export type  AddMotabaaQanwnyType= z.infer<typeof AddMotabaaQanwnySchema>;
 export type  AddMotabaaMalyaType= z.infer<typeof AddMotabaaMalySchema>;
+export type  EditMakawenatType= z.infer<typeof EditMakawenatSchema>;
 
 

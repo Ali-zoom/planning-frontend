@@ -10,11 +10,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MakawenatType } from "@/lib/validation/zod-schema";
+import { AddMotabaaQanwnyType, MakawenatType } from "@/lib/validation/zod-schema";
 import { DeleteIcon, Edit, PlusCircleIcon, Trash } from "lucide-react";
 import React, { useState } from "react";
 import { Control, Controller, useFieldArray } from "react-hook-form";
 import { AddMutabaQanwnyaDialog } from "./AddMutabaQanwnyaDialog";
+import { EditMutabaQanwnyaDialog } from "./EditMutabaQanwnyaDialog";
 
 type Props = {
   control: Control<MakawenatType>;
@@ -25,15 +26,44 @@ const MutabaQanwnyaTable = ({ control }: Props) => {
     fields: motabaaQanwnyaFields,
     remove: removeMotabaaQanwnya,
     append: appendMotabaaQanwnya,
+    update: updateMotabaaQanwnya,
   } = useFieldArray({
     control,
     name: "motabaa_Qanwn",
   });
 
   const [openMutabaQanwnyaDialog, setOpenMutabaQanwnyaDialog] = useState(false);
-  // const [openEdit, setOpenEdit] = useState(false);
-  // const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  // const [editingData, setEditingData] = useState<AddMakawenatData | null>(null);
+
+
+  
+      const [openEditQanwnya, setOpenEditQanwnya] = useState(false);
+      const [editingIndexQanwnya, setEditingIndexQanwnya] = useState<number | null>(null);
+      const [editingDataQanwnya, setEditingDataQanwnya] = useState<AddMotabaaQanwnyType | null>(null);
+
+        //editin functions
+        const handleEditClickQanwnya = (index: number) => {
+          const rowData = motabaaQanwnyaFields[index];
+          if (!rowData) return;
+      
+          setEditingIndexQanwnya(index);
+          setEditingDataQanwnya({
+            ...rowData,
+           
+          });
+          setOpenEditQanwnya(true);
+        };
+      
+        const handleEditSaveQanwnya = (data: AddMotabaaQanwnyType) => {
+          if (editingIndexQanwnya !== null) {
+            updateMotabaaQanwnya(editingIndexQanwnya, {
+              ...data,
+              txtMablag: data.txtMablag ?? "",
+              txtModa: data.txtModa ?? "",
+              txtnotes: data.txtnotes ?? "",
+              txtMablagEstehdath: data.txtMablagEstehdath ?? "",
+            });
+          }
+        };
 
   return (
     <div className="rounded-md border">
@@ -52,7 +82,7 @@ const MutabaQanwnyaTable = ({ control }: Props) => {
           {motabaaQanwnyaFields.length === 0 ? (
             <TableRow>
               <TableCell
-                colSpan={4}
+                colSpan={5}
                 className="text-center text-muted-foreground"
               >
                 لاتوجد بيانات متابعة قانونية.{" "}
@@ -115,14 +145,14 @@ const MutabaQanwnyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="  flex items-center justify-center gap-x-2">
-                  {/* <Button
+                  <Button
                       type="button"
                       size="sm"
                       variant="outline"
-                      //  onClick={() => handleEditClick(index)}
+                       onClick={() => handleEditClickQanwnya(index)}
                     >
                       <Edit className="h-4 w-4" />
-                    </Button> */}
+                    </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -155,11 +185,17 @@ const MutabaQanwnyaTable = ({ control }: Props) => {
             txtModa: data.txtModa ?? "",
             txtnotes: data.txtnotes ?? "",
             txtMablagEstehdath: data.txtMablagEstehdath ?? "",
-            motabaaQanwneyaID: 0,
-            mokawenID: 0,
+           
           })
         }
       />
+
+       <EditMutabaQanwnyaDialog
+                        open={openEditQanwnya}
+                        onOpenChange={setOpenEditQanwnya}
+                        data={editingDataQanwnya}
+                        onSave={handleEditSaveQanwnya}
+                      />
     </div>
   );
 };

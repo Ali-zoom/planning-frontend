@@ -9,27 +9,46 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MakawenatType } from "@/lib/validation/zod-schema";
+import { AddMotabaaFanyaType, MakawenatType } from "@/lib/validation/zod-schema";
 import { DeleteIcon, Edit, PlusCircleIcon, Trash } from "lucide-react";
 import React, { useState } from "react";
 import { Control, Controller, useFieldArray } from "react-hook-form";
 import { AddMutabaFanyaDialog } from "./AddMutabaFanyaDialog";
+import { EditMutabaFanyaDialog } from "./EditMutabaFanyaDialog";
 
 type Props = {
   control: Control<MakawenatType>;
 };
 
 const MutabaFanyaTable = ({ control }: Props) => {
-  const { fields: motabaaFanyaFields, remove: removeMotabaaFanya,append: appendMotabaaFanya } =
+  const { fields: motabaaFanyaFields, remove: removeMotabaaFanya,append: appendMotabaaFanya,update } =
     useFieldArray({
       control,
       name: "motabaa_fanya",
     });
 
     const [openMutabaFnyaDialog, setOpenMutabaFnyaDialog] = useState(false);
-      // const [openEdit, setOpenEdit] = useState(false);
-      // const [editingIndex, setEditingIndex] = useState<number | null>(null);
-      // const [editingData, setEditingData] = useState<AddMakawenatData | null>(null);
+      const [openEdit, setOpenEdit] = useState(false);
+      const [editingIndex, setEditingIndex] = useState<number | null>(null);
+      const [editingData, setEditingData] = useState<AddMotabaaFanyaType | null>(null);
+
+        //editin functions
+        const handleEditClick = (index: number) => {
+          const rowData = motabaaFanyaFields[index];
+          if (!rowData) return;
+      
+          setEditingIndex(index);
+          setEditingData({
+            ...rowData,
+            bookNumber: rowData.bookNumber ?? "",
+            bookDate: rowData.bookDate ?? "",
+          });
+          setOpenEdit(true);
+        };
+      
+        const handleEditSave = (data: AddMotabaaFanyaType) => {
+          if (editingIndex !== null) update(editingIndex, data);
+        };
     
 
   return (
@@ -41,7 +60,9 @@ const MutabaFanyaTable = ({ control }: Props) => {
             <TableHead className=" text-center">موقف المشروع</TableHead>
             <TableHead className="text-center">رقم الكتاب </TableHead>
             <TableHead className=" text-center">تاريخ الكتاب</TableHead>
-            <TableHead className=" text-center">نسبة النجاز الفني</TableHead>
+            <TableHead className=" text-center">نسبة الانجاز الفني</TableHead>
+                        <TableHead className=" text-center">نسبة  الانحراف</TableHead>
+
             <TableHead className=" text-center">العمليات</TableHead>
           </TableRow>
         </TableHeader>
@@ -50,7 +71,7 @@ const MutabaFanyaTable = ({ control }: Props) => {
           {motabaaFanyaFields.length === 0 ? (
             <TableRow>
               <TableCell
-                colSpan={5}
+                colSpan={6}
                 className="text-center text-muted-foreground"
               >
                 لاتوجد بيانات متابعة فنية.{" "}
@@ -125,15 +146,31 @@ const MutabaFanyaTable = ({ control }: Props) => {
                   />
                 </TableCell>
 
+                 <TableCell className="text-center">
+                  <Controller
+                    control={control}
+                    name={`motabaa_fanya.${index}.nesbatEnheraf`}
+                    render={({ field: controllerField, fieldState }) => (
+                      <input
+                        className="text-center"
+                        readOnly
+                        {...controllerField}
+                        value={controllerField.value ?? ""}
+                        aria-invalid={fieldState.invalid}
+                      />
+                    )}
+                  />
+                </TableCell>
+
                 <TableCell className="  flex items-center justify-center gap-x-2">
-                    {/* <Button
+                    <Button
                       type="button"
                       size="sm"
                       variant="outline"
-                      //  onClick={() => handleEditClick(index)}
+                        onClick={() => handleEditClick(index)}
                     >
                       <Edit className="h-4 w-4" />
-                    </Button> */}
+                    </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -161,13 +198,16 @@ const MutabaFanyaTable = ({ control }: Props) => {
             open={openMutabaFnyaDialog}
             onOpenChange={setOpenMutabaFnyaDialog}
             onAdd={(data) =>
-              appendMotabaaFanya({
-                ...data,
-                motabaaMalyID: 0,
-                mokawenID: 0,
-              })
+              appendMotabaaFanya(data)              
             }
           />
+
+           <EditMutabaFanyaDialog
+                  open={openEdit}
+                  onOpenChange={setOpenEdit}
+                  data={editingData}
+                  onSave={handleEditSave}
+                />
     </div>
   );
 };

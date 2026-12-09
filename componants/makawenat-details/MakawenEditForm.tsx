@@ -31,6 +31,7 @@ import { toast } from "@/components/ui/toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import AccordionCard from "./AccordionCard";
+import useEditMakawen from "@/hooks/useUpdateMakawen";
 
 interface Props {
   makawen: MakawenatType;
@@ -96,34 +97,34 @@ makawen.motabaa_fanya?.map((item) => ({
 
   const queryClient = useQueryClient();
   const router = useRouter();
-  // const editProject = useEditProject();
+   const editMakawen = useEditMakawen();
   const onSubmit = async (data: MakawenatType) => {
-     console.log("data ========", data);
+    //  console.log("data ========", data);
     // console.log("data makwenat ========", data.makwenat);
-    // // editProject.mutate(
-    //   { id: project.proID, data },
-    //   {
-    //     onSuccess: () => {
-    //       queryClient.invalidateQueries({
-    //         queryKey: ["project-list"],
-    //         exact: false,
-    //       });
-    //       toast.add({
-    //         type: "success",
-    //         description: "تم تعديل المشروع بنجاح",
-    //       });
-    //       reset();
-    //       router.push("/");
-    //     },
-    //     onError: (error) => {
-    //       toast.add({
-    //         type: "error",
-    //         description: "خطأ في تعديل المشروع ",
-    //         priority: "high",
-    //       });
-    //     },
-    //   },
-    // );
+    editMakawen.mutate(
+      { id: makawen.mukwenID, data },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({
+            queryKey: ["makawenat-list"],
+            exact: false,
+          });
+          toast.add({
+            type: "success",
+            description: "تم تعديل المكون بنجاح",
+          });
+          reset();
+          router.push("/makawenat");
+        },
+        onError: (error) => {
+          toast.add({
+            type: "error",
+            description: "خطأ في تعديل المكون ",
+            priority: "high",
+          });
+        },
+      },
+    );
   };
 
   const [open, setOpen] = useState(false);

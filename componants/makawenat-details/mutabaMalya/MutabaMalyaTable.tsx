@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -11,11 +10,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MakawenatType } from "@/lib/validation/zod-schema";
+import {
+  AddMotabaaMalyaType,
+  MakawenatType,
+} from "@/lib/validation/zod-schema";
 import { DeleteIcon, Edit, PlusCircleIcon, Trash } from "lucide-react";
 import React, { useState } from "react";
 import { Control, Controller, useFieldArray } from "react-hook-form";
 import { AddMutabaMalyaDialog } from "./AddMutabaMalyaDialog";
+import { EditMutabaMalyaDialog } from "./EditMutabaMalyaDialog";
 
 type Props = {
   control: Control<MakawenatType>;
@@ -26,15 +29,45 @@ const MutabaMalyaTable = ({ control }: Props) => {
     fields: motabaaMalyaFields,
     remove: removeMotabaaMalya,
     append: appendMotabaaMalya,
+    update: updateMotabaaMalya,
   } = useFieldArray({
     control,
     name: "motabaa_Maly",
   });
 
   const [openMutabaMalyaDialog, setOpenMutabaMalyaDialog] = useState(false);
-  // const [openEdit, setOpenEdit] = useState(false);
-  // const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  // const [editingData, setEditingData] = useState<AddMakawenatData | null>(null);
+
+  const [openEditMaliya, setOpenEditMaliya] = useState(false);
+  const [editingIndexMaliya, setEditingIndexMaliya] = useState<number | null>(
+    null,
+  );
+  const [editingDataMaliya, setEditingDataMaliya] =
+    useState<AddMotabaaMalyaType | null>(null);
+
+  //editin functions
+  const handleEditClickMaliya = (index: number) => {
+    const rowData = motabaaMalyaFields[index];
+    if (!rowData) return;
+
+    setEditingIndexMaliya(index);
+    setEditingDataMaliya({
+      SanadNumber: rowData.SanadNumber,
+      SanadDate: rowData.SanadDate ?? "",
+      SanadType: rowData.SanadType,
+      MablagMasrof: rowData.MablagMasrof ?? "",
+      notes: rowData.notes,
+    });
+    setOpenEditMaliya(true);
+  };
+
+  const handleEditSaveMaliya = (data: AddMotabaaMalyaType) => {
+    if (editingIndexMaliya !== null) {
+      updateMotabaaMalya(editingIndexMaliya, {
+        ...data,
+        notes: data.notes ?? undefined,
+      });
+    }
+  };
 
   return (
     <div className="rounded-md border">
@@ -81,14 +114,12 @@ const MutabaMalyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="">
-                
-
                   <Controller
                     control={control}
                     name={`motabaa_Maly.${index}.SanadDate`}
                     render={({ field: controllerField, fieldState }) => (
                       <Input
-                      type="date"
+                        type="date"
                         className="text-center"
                         readOnly
                         {...controllerField}
@@ -100,9 +131,6 @@ const MutabaMalyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="">
-               
-
-
                   <Controller
                     control={control}
                     name={`motabaa_Maly.${index}.SanadType`}
@@ -119,14 +147,14 @@ const MutabaMalyaTable = ({ control }: Props) => {
                 </TableCell>
 
                 <TableCell className="  flex items-center justify-center gap-x-2">
-                  {/* <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      //  onClick={() => handleEditClick(index)}
-                    >
-                      <Edit className="h-4 w-4" />
-                    </Button> */}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleEditClickMaliya(index)}
+                  >
+                    <Edit className="h-4 w-4" />
+                  </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -155,10 +183,19 @@ const MutabaMalyaTable = ({ control }: Props) => {
         onAdd={(data) =>
           appendMotabaaMalya({
             ...data,
-            SanadDate: data.SanadDate?data.SanadDate.split("/").reverse().join("-"):"" ,
+            SanadDate: data.SanadDate
+              ? data.SanadDate.split("/").reverse().join("-")
+              : "",
             notes: data.notes ?? undefined,
           })
         }
+      />
+
+      <EditMutabaMalyaDialog
+        open={openEditMaliya}
+        onOpenChange={setOpenEditMaliya}
+        data={editingDataMaliya}
+        onSave={handleEditSaveMaliya}
       />
     </div>
   );
