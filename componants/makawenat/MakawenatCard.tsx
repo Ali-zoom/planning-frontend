@@ -32,8 +32,8 @@ export function MakawenatCard({
   nameLabel = "اسم المكون",
   amountLabel = "كلفة الاحالة",
   currency = "IQD",
-  company="sub",
-  badge="badge",
+  company = "",
+  badge = "",
   icon,
   href,
   onClick,
@@ -64,11 +64,10 @@ export function MakawenatCard({
           </div>
 
           <p className="relative mt-1 truncate text-2xl font-extrabold tabular-nums tracking-tight">
-              <span className="ms-1.5 text-xs font-medium opacity-80">
+            <span className="ms-1.5 text-xs font-medium opacity-80">
               {currency}
             </span>
             {amount.toLocaleString("en-US")}
-          
           </p>
         </div>
 
@@ -83,12 +82,11 @@ export function MakawenatCard({
             <h3 className="line-clamp-2 text-sm font-semibold leading-5">
               {name}
             </h3>
-            
-              <div className="mt-1 flex items-center gap-x-1 text-xs text-muted-foreground">
-                <Building2 className="size-3 shrink-0" />
-                <span className="truncate">{company}</span>
-              </div>
-            
+
+            <div className="mt-1 flex items-center gap-x-1 text-xs text-muted-foreground">
+              <Building2 className="size-3 shrink-0" />
+              <span className="truncate">{company}</span>
+            </div>
           </div>
 
           {interactive && (
@@ -109,7 +107,11 @@ export function MakawenatCard({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className="block h-full w-full text-start">
+      <button
+        type="button"
+        onClick={onClick}
+        className="block h-full w-full text-start"
+      >
         {card}
       </button>
     );

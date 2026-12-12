@@ -108,62 +108,87 @@ export type AddMakawenatData = z.infer<typeof AddMakwenatSchema>;
 export const MotabaaFanyaSchema = z.object({
   // motabaaMalyID:z.number(),
   //   mokawenID: z.number(),
-    bookNumber:z.string().nullish().optional(),
-    bookDate:z.string().nullish().optional(),
-    engazFany:z.string().min(1,{message:"*"}),
-    engazMokhatat:z.string().min(1,{message:"*"}),
-    mokef:z.string().min(1,{message:"*"}),
-    notes:z.string().nullish().optional(),
-    nesbatEnheraf:z.string().nullish().optional(),
-    txtEstelamDate:z.string().nullish().optional(),
+  bookNumber: z.string().nullish().optional(),
+  bookDate: z.string().nullish().optional(),
+  engazFany: z.string().min(1, { message: "*" }),
+  engazMokhatat: z.string().min(1, { message: "*" }),
+  mokef: z.string().min(1, { message: "*" }),
+  notes: z.string().nullish().optional(),
+  nesbatEnheraf: z.string().nullish().optional(),
+  txtEstelamDate: z.string().nullish().optional(),
+});
 
-})
+export const projectStatus = [
+  "متوقف",
+  "مستمر",
+  "متلكأ",
+  "منجز",
+  "مستلم اولي",
+  "مستلم اولي جزئي",
+  "مستلم اولي كلي",
+  "مستلم كلي",
+  "مستلم نهائي",
+  "مستلم نهائي جزئي",
+  "مستلم نهائي كلي",
+  "عقد تسوية",
+  "تصفية حساب",
+  "سحب عمل",
+  "انهاء مقاولة",
+  "ملحق سحب عمل",
+] as const;
 
 export const AddMotabaaFanyaSchema = z.object({
-    bookNumber:z.string().min(1,{message:"*"}),
-    bookDate:z.string().min(1,{message:"*"}),
-    engazFany:z.string().min(1,{message:"*"}),
-    engazMokhatat:z.string().min(1,{message:"*"}),
-    mokef:z.string().min(1,{message:"*"}),
-    notes:z.string().nullish().optional(),
-    nesbatEnheraf:z.string().nullish().optional(),
-    txtEstelamDate:z.string().nullish().optional(),
+  bookNumber: z.string().min(1, { message: "*" }),
+  bookDate: z.string().min(1, { message: "*" }),
+  engazFany: z.string().min(1, { message: "*" }),
+  engazMokhatat: z.string().min(1, { message: "*" }),
+  mokef: z.enum(projectStatus, { error: "يرجى اختيار الموقف" }),
+  notes: z.string().nullish().optional(),
+  nesbatEnheraf: z.string().nullish().optional(),
+  txtEstelamDate: z.string().nullish().optional(),
+});
 
-})
+export const sanadTypes = ["سند قيد", "سند صرف"] as const;
 
-
-export const MotabaaMalySchema =z.object( {
+export const MotabaaMalySchema = z.object({
   // motabaaMalyID:z.number() ,
   // mokawenID: z.number(),
   SanadNumber: z.string(),
   SanadDate: z.string().nullish().optional(),
-  SanadType: z.string(),
+  SanadType: z.enum(sanadTypes, { error: "يرجى اختيار سند " }),
   MablagMasrof: z.string().optional(),
-  notes: z.string().optional(),
-});
-
-export const AddMotabaaMalySchema =z.object( {
-  SanadNumber: z.string().min(1,{message:"*"}),
-  SanadDate: z.string().min(1,{message:"*"}),
-  SanadType: z.string().min(1,{message:"*"}),
-  MablagMasrof: z.string().min(1,{message:"*"}),
   notes: z.string().nullish().optional(),
 });
 
-export const MotabaaQanwnySchema =z.object( {
+export const AddMotabaaMalySchema = z.object({
+  SanadNumber: z.string().min(1, { message: "*" }),
+  SanadDate: z.string().min(1, { message: "*" }),
+  SanadType: z.enum(sanadTypes, { error: "يرجى اختيار سند " }),
+  MablagMasrof: z.string().min(1, { message: "*" }),
+  notes: z.string().nullish().optional(),
+});
+
+export const molhekTypes = ["سلفة", "امر غيار او كشف اضافي"] as const;
+
+export const MotabaaQanwnySchema = z.object({
   // motabaaQanwneyaID: z.number(),
   // mokawenID: z.number(),
-  txtMulhekName: z.string(),
-  dtBookDate:z. string(),
+  txtMulhekName: z.enum(molhekTypes, {
+    error: "يرجى اختيار اسم ملحق عقد صحيح",
+  }),
+  dtBookDate: z.string(),
   txtBookNumber: z.string(),
   txtMablag: z.string(),
   txtModa: z.string(),
-  txtnotes: z.string(),
-  txtMablagEstehdath: z.string()
+  txtnotes: z.string().nullish().optional(),
+  txtMablagEstehdath: z.string(),
 });
 
 export const AddMotabaaQanwnySchema = z.object({
-  txtMulhekName: z.string().min(1, { message: "*" }),
+  // txtMulhekName: z.string().min(1, { message: "*" }),
+  txtMulhekName: z.enum(molhekTypes, {
+    error: "يرجى اختيار اسم ملحق عقد صحيح",
+  }),
   dtBookDate: z.string().min(1, { message: "*" }),
   txtBookNumber: z.string().min(1, { message: "*" }),
   txtMablag: z.string().nullish().optional(),
@@ -173,8 +198,8 @@ export const AddMotabaaQanwnySchema = z.object({
 });
 
 export const MakawenatSchema = z.object({
-  mukwenID: z.number().min(1,{message:"*"}),
-  projectID: z.number().min(1,{message:"*"}),
+  mukwenID: z.number().min(1, { message: "*" }),
+  projectID: z.number().min(1, { message: "*" }),
 
   mukwenName: z.string().min(1, { message: "*" }),
   KulfaTotal: z.string().min(1, { message: "*" }),
@@ -186,16 +211,13 @@ export const MakawenatSchema = z.object({
   txtMobashraDate: z.string().nullish().optional(),
   txtnotes: z.string().optional(),
 
-   motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
-   motabaa_Maly: z.array(MotabaaMalySchema).optional(),
-   motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
-  projects: EditProjectSchema
-})
-
+  motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
+  motabaa_Maly: z.array(MotabaaMalySchema).optional(),
+  motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
+  projects: EditProjectSchema,
+});
 
 export const EditMakawenatSchema = z.object({
-
-
   mukwenName: z.string().min(1, { message: "*" }),
   KulfaTotal: z.string().min(1, { message: "*" }),
   txtehala: z.string().min(1, { message: "*" }),
@@ -206,23 +228,17 @@ export const EditMakawenatSchema = z.object({
   txtMobashraDate: z.string().nullish().optional(),
   txtnotes: z.string().optional(),
 
-   motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
-   motabaa_Maly: z.array(MotabaaMalySchema).optional(),
-   motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
-})
-
-
-
+  motabaa_fanya: z.array(MotabaaFanyaSchema).optional(),
+  motabaa_Maly: z.array(MotabaaMalySchema).optional(),
+  motabaa_Qanwn: z.array(MotabaaQanwnySchema).optional(),
+});
 
 export type MakawenatType = z.infer<typeof MakawenatSchema>;
-export type  MotabaaFanyaType= z.infer<typeof MotabaaFanyaSchema>;
-export type  MotabaaMalyType= z.infer<typeof MotabaaMalySchema>;
-export type  MotabaaQanwnyType= z.infer<typeof MotabaaQanwnySchema>;
+export type MotabaaFanyaType = z.infer<typeof MotabaaFanyaSchema>;
+export type MotabaaMalyType = z.infer<typeof MotabaaMalySchema>;
+export type MotabaaQanwnyType = z.infer<typeof MotabaaQanwnySchema>;
 
-
-export type  AddMotabaaFanyaType= z.infer<typeof AddMotabaaFanyaSchema>;
-export type  AddMotabaaQanwnyType= z.infer<typeof AddMotabaaQanwnySchema>;
-export type  AddMotabaaMalyaType= z.infer<typeof AddMotabaaMalySchema>;
-export type  EditMakawenatType= z.infer<typeof EditMakawenatSchema>;
-
-
+export type AddMotabaaFanyaType = z.infer<typeof AddMotabaaFanyaSchema>;
+export type AddMotabaaQanwnyType = z.infer<typeof AddMotabaaQanwnySchema>;
+export type AddMotabaaMalyaType = z.infer<typeof AddMotabaaMalySchema>;
+export type EditMakawenatType = z.infer<typeof EditMakawenatSchema>;

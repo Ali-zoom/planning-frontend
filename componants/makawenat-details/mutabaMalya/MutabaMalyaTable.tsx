@@ -65,6 +65,9 @@ const MutabaMalyaTable = ({ control }: Props) => {
       updateMotabaaMalya(editingIndexMaliya, {
         ...data,
         notes: data.notes ?? undefined,
+        SanadDate: data.SanadDate
+          ? data.SanadDate.split("/").reverse().join("-")
+          : undefined,
       });
     }
   };
@@ -119,11 +122,11 @@ const MutabaMalyaTable = ({ control }: Props) => {
                     name={`motabaa_Maly.${index}.SanadDate`}
                     render={({ field: controllerField, fieldState }) => (
                       <Input
-                        type="date"
+                        type="text"
                         className="text-center"
                         readOnly
                         {...controllerField}
-                        value={controllerField.value ?? ""}
+                        value={controllerField.value?.split("T")[0] ?? ""}
                         aria-invalid={fieldState.invalid}
                       />
                     )}

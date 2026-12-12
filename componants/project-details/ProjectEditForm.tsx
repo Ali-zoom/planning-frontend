@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +12,7 @@ import { FieldErrors, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+
 import {
   Table,
   TableBody,
@@ -21,12 +22,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AddMakwenatDialog } from "./AddMakwenatDialog";
-import { PlusCircleIcon } from "lucide-react";
+import { PlusCircleIcon, TrashIcon, TrashOffIcon } from "lucide-react";
 import { EditMakwenatDialog } from "../new-project/EditMakwenatDialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import useEditProject from "@/hooks/useEditProject";
-import { toast } from "@/components/ui/toast";
+import { toast } from "sonner";
+import useDeleteProject from "@/hooks/useDeleteProject";
+import { DeleteProjectDialog } from "./DeleteProjectDialog";
 
 interface Props {
   project: EditProjectData;
@@ -72,10 +75,28 @@ const ProjectEditForm = ({ project }: Props) => {
     },
   });
 
+  //update the form when project changed
+  useEffect(() => {
+    if (project) {
+      reset({
+        ...project,
+        makwenat:
+          project.makwenat?.map((item) => ({
+            ...item,
+            txtMobashraDate: item.txtMobashraDate
+              ? item.txtMobashraDate.split("/").reverse().join("-")
+              : "",
+          })) ?? [],
+      });
+    }
+  }, [project, reset]);
+
   const { fields, append, update, remove } = useFieldArray({
     control,
     name: "makwenat",
   });
+
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [openMakwenat, setOpenMakwenat] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
@@ -106,31 +127,60 @@ const ProjectEditForm = ({ project }: Props) => {
   const queryClient = useQueryClient();
   const router = useRouter();
   const editProject = useEditProject();
+  const deleteProject = useDeleteProject();
+  const handleDeleteProjectById = () => {
+    deleteProject.mutate(
+      { id: project.proID },
+      {
+        onSuccess: async () => {
+          await Promise.all([
+            queryClient.invalidateQueries({
+              queryKey: ["project-list"],
+            }),
+
+            queryClient.invalidateQueries({
+              queryKey: ["makawenat-list"],
+            }),
+          ]);
+
+          toast.success("تم حذف المشروع بنجاح");
+
+          router.push("/");
+        },
+        onError: (error) => {
+          toast.error("خطأ في حذف المشروع ");
+        },
+      },
+    );
+  };
   const onSubmit = async (data: EditProjectData) => {
     // console.log("data ========", data);
     // console.log("data makwenat ========", data.makwenat);
     editProject.mutate(
       { id: project.proID, data },
       {
-        onSuccess: () => {
-          queryClient.invalidateQueries({
-            queryKey: ["project-list"],
-            exact: false,
-          });
-          toast.add({
-            type: "success",
-            description: "تم تعديل المشروع بنجاح",
-          });
-          reset();
+        onSuccess: async () => {
+          await Promise.all([
+            queryClient.invalidateQueries({
+              queryKey: ["project", { projectId: project.proID }],
+              exact: true,
+            }),
+
+            queryClient.invalidateQueries({
+              queryKey: ["project-list"],
+            }),
+
+            queryClient.invalidateQueries({
+              queryKey: ["makawenat-list"],
+            }),
+          ]);
+
+          toast.success("تم تعديل المشروع بنجاح");
+
           router.push("/");
         },
         onError: (error) => {
-          toast.add({
-            type: "error",
-            description: "خطأ في تعديل المشروع ",
-
-            priority: "high",
-          });
+          toast.error("خطأ في تعديل المشروع ");
         },
       },
     );
@@ -396,7 +446,17 @@ const ProjectEditForm = ({ project }: Props) => {
         </div>
         <Button type="submit">حفظ</Button>
         <Button className="w-full" variant={"destructive"}>
-          <Link href={"/"}>الغاء</Link>
+          <Link className="w-full" href={"/"}>
+            الغاء
+          </Link>
+        </Button>
+
+        <Button
+          onClick={() => setOpenDeleteDialog(true)}
+          className="w-full mb-6"
+          variant={"destructive"}
+        >
+          حذف
         </Button>
       </form>
       <AddMakwenatDialog
@@ -410,6 +470,12 @@ const ProjectEditForm = ({ project }: Props) => {
         onOpenChange={setOpenEdit}
         data={editingData}
         onSave={handleEditSave}
+      />
+
+      <DeleteProjectDialog
+        open={openDeleteDialog}
+        onOpenChange={setOpenDeleteDialog}
+        onDelete={handleDeleteProjectById}
       />
     </section>
   );

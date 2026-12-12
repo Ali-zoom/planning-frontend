@@ -27,7 +27,7 @@ import { PlusCircleIcon } from "lucide-react";
 import useAddProject from "@/hooks/useAddProject";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { toast } from "@/components/ui/toast";
+import { toast } from "sonner";
 
 const AddProjectForm = () => {
   const {
@@ -86,20 +86,16 @@ const AddProjectForm = () => {
           queryKey: ["project-list"],
           exact: false,
         });
-        toast.add({
-          type: "success",
-          description: "تم اضافة المشروع بنجاح",
+        queryClient.invalidateQueries({
+          queryKey: ["makawenat-list"],
+          exact: false,
         });
+        toast.success("تم اضافة المشروع بنجاح");
         reset();
         router.push("/");
       },
       onError: (error) => {
-        toast.add({
-          type: "error",
-          description: "خطأ في اضافة المشروع ",
-
-          priority: "high",
-        });
+        toast.error("خطأ في اضافة المشروع ");
       },
     });
   };
@@ -360,8 +356,10 @@ const AddProjectForm = () => {
         <Button disabled={addProject.isPending} type="submit">
           حفظ
         </Button>
-        <Button className="w-full" variant={"destructive"}>
-          <Link href={"/"}>الغاء</Link>
+        <Button className="w-full mb-6" variant={"destructive"}>
+          <Link className="w-full " href={"/"} onClick={() => reset()}>
+            الغاء
+          </Link>
         </Button>
       </form>
       <AddNewProjectMakwenatDialog

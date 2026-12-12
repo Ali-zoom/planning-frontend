@@ -86,8 +86,9 @@ body {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
   --navlink: oklch(0.31 0.07 262); /* light theme: dark navy */
-  --navlink-hover: oklch(0.62 0.21 259); /* light theme: bright blue */
+  --navlink-hover: oklch(0.62 0.21 259); /* light theme: bright blue  */
 }
 
 .dark {
@@ -122,8 +123,9 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
   --navlink: oklch(0.97 0.01 248); /* dark theme: near white */
-  --navlink-hover: oklch(0.72 0.14 259); /* dark theme: soft light blue */
+  --navlink-hover: oklch(0.72 0.14 259); /*dark theme: soft light blue  */
 }
 
 @layer base {
@@ -140,14 +142,14 @@ body {
     @apply container px-12 mx-auto;
   }
   @layer utilities {
-  .hide-number-arrows {
-    appearance: textfield;
-  }
+    .hide-number-arrows {
+      appearance: textfield;
+    }
 
-  .hide-arrows::-webkit-inner-spin-button,
-  .hide-arrows::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+    .hide-arrows::-webkit-inner-spin-button,
+    .hide-arrows::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
   }
-}
 }

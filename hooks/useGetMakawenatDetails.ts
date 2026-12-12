@@ -1,6 +1,6 @@
 import { api } from "@/lib/api";
 import { project_tab } from "@/lib/types";
-import {  MakawenatType } from "@/lib/validation/zod-schema";
+import { MakawenatType } from "@/lib/validation/zod-schema";
 import {
   useQuery,
   useQueryClient,
@@ -34,16 +34,16 @@ const useGetMakawenatDetails = (
   });
 
   const makawen = getCashedDate
-    .flatMap(([, data]) =>  data?.makawenats ?? [])
-  .find((m) => m.mukwenID === Number(makawenId));
-//    console.log("hi from makawenat cached data", makawen);
+    .flatMap(([, data]) => data?.makawenats ?? [])
+    .find((m) => m.mukwenID === Number(makawenId));
+  //console.log("hi from makawenat cached data makawenat", makawen);
   const query = useQuery({
     queryKey: ["makawen", { makawenId }],
     queryFn: () => {
-    //    console.log("Calling NestJS API...");
+      //    console.log("Calling NestJS API...");
       return fetchMakawenat(makawenId);
     },
-    staleTime: 1000 * 60 * 5, // 1 minute
+    staleTime: 1000 * 60 * 5, // 5 minute
     // refetchInterval:1000*15 //15 ms
     initialData: makawen ? { makawen } : undefined,
   });

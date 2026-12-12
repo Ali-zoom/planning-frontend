@@ -1,6 +1,3 @@
-
-
-
 "use client";
 
 import { FieldErrors, useForm } from "react-hook-form";
@@ -18,9 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  
   AddMotabaaQanwnySchema,
   AddMotabaaQanwnyType,
+  molhekTypes,
 } from "@/lib/validation/zod-schema";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +40,12 @@ interface Props {
   onSave: (data: AddMotabaaQanwnyType) => void;
 }
 
-export function EditMutabaQanwnyaDialog({ open, onOpenChange, data, onSave }: Props) {
+export function EditMutabaQanwnyaDialog({
+  open,
+  onOpenChange,
+  data,
+  onSave,
+}: Props) {
   const {
     register: editMutabaQanwnyaRegister,
     handleSubmit: editMutabaQanwnyaSubmit,
@@ -56,11 +58,11 @@ export function EditMutabaQanwnyaDialog({ open, onOpenChange, data, onSave }: Pr
     defaultValues: {},
   });
 
-    // Fill the form with the selected row each time the dialog opens
-    useEffect(() => {
-      if (open && data) editMutabaQanwnyaReset(data);
-    }, [open, data, editMutabaQanwnyaReset]);
-  
+  // Fill the form with the selected row each time the dialog opens
+  useEffect(() => {
+    if (open && data) editMutabaQanwnyaReset(data);
+  }, [open, data, editMutabaQanwnyaReset]);
+
   const onInvalidQanwnya = (errors: FieldErrors<AddMotabaaQanwnyType>) => {
     console.log("Validation errors:", errors);
 
@@ -69,24 +71,17 @@ export function EditMutabaQanwnyaDialog({ open, onOpenChange, data, onSave }: Pr
     });
   };
 
-
-
-
-const handleSave = (values: AddMotabaaQanwnyType) => {
+  const handleSave = (values: AddMotabaaQanwnyType) => {
     onSave(values);
     onOpenChange(false);
   };
-
-  const projectStatus = ["سلفة", "امر غيار او كشف اضافي"] as const;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>تعديل متابعة قانونية</DialogTitle>
-          <DialogDescription>
-            أدخل معلومات المتابعة القانونية 
-          </DialogDescription>
+          <DialogDescription>أدخل معلومات المتابعة القانونية</DialogDescription>
         </DialogHeader>
 
         <form
@@ -96,9 +91,14 @@ const handleSave = (values: AddMotabaaQanwnyType) => {
           {/* //Mulhaek */}
           <div className="flex  w-full ">
             <Field className="relative">
-              <FieldLabel htmlFor="txtMulhekNameedit">اسم ملحق العقد</FieldLabel>
+              <FieldLabel htmlFor="txtMulhekNameedit">
+                اسم ملحق العقد
+              </FieldLabel>
 
-              <Combobox items={projectStatus} defaultValue={data?.txtMulhekName || ""}>
+              <Combobox
+                items={molhekTypes}
+                defaultValue={data?.txtMulhekName ?? ""}
+              >
                 <ComboboxInput
                   placeholder="اختر اسم ملحق العقد"
                   {...editMutabaQanwnyaRegister("txtMulhekName")}
@@ -209,7 +209,12 @@ const handleSave = (values: AddMotabaaQanwnyType) => {
               إلغاء
             </Button>
 
-            <Button type="submit">حفظ </Button>
+            <Button
+              type="button"
+              onClick={editMutabaQanwnyaSubmit(handleSave, onInvalidQanwnya)}
+            >
+              حفظ{" "}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

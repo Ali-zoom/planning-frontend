@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import {
   AddMotabaaFanyaSchema,
   AddMotabaaFanyaType,
+  projectStatus,
 } from "@/lib/validation/zod-schema";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -56,7 +57,6 @@ export function EditMutabaFanyaDialog({
     mode: "onChange",
     defaultValues: {
       engazMokhatat: "100",
-     
     },
   });
 
@@ -77,25 +77,6 @@ export function EditMutabaFanyaDialog({
     onSave(values);
     onOpenChange(false);
   };
-
-  const projectStatusEdit = [
-    "متوقف",
-    "مستمر",
-    "متلكأ",
-    "منجز",
-    "مستلم اولي",
-    "مستلم اولي جزئي",
-    "مستلم اولي كلي",
-    "مستلم كلي",
-    "مستلم نهائي",
-    "مستلم نهائي جزئي",
-    "مستلم نهائي كلي",
-    "عقد تسوية",
-    "تصفية حساب",
-    "سحب عمل",
-    "انهاء مقاولة",
-    "ملحق سحب عمل",
-  ] as const;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -143,7 +124,7 @@ export function EditMutabaFanyaDialog({
             <Field className="relative">
               <FieldLabel htmlFor="mokefedit"> موقف المشروع</FieldLabel>
 
-              <Combobox items={projectStatusEdit} defaultValue={data?.mokef || ""}>
+              <Combobox items={projectStatus} defaultValue={data?.mokef || ""}>
                 <ComboboxInput
                   placeholder="اختر موقف المشروع"
                   {...editMutabaFanyaRegister("mokef")}
@@ -243,7 +224,12 @@ export function EditMutabaFanyaDialog({
               إلغاء
             </Button>
 
-            <Button type="submit">حفظ </Button>
+            <Button
+              type="button"
+              onClick={editMutabaFanyaSubmit(handleSave, onInvalidFanya)}
+            >
+              حفظ{" "}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

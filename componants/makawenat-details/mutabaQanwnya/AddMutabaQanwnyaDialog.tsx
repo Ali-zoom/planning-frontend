@@ -15,9 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  
   AddMotabaaQanwnySchema,
   AddMotabaaQanwnyType,
+  molhekTypes,
 } from "@/lib/validation/zod-schema";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -64,16 +64,12 @@ export function AddMutabaQanwnyaDialog({ open, onOpenChange, onAdd }: Props) {
     onOpenChange(false);
   };
 
-  const projectStatus = ["سلفة", "امر غيار او كشف اضافي"] as const;
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>إضافة متابعة قانونية</DialogTitle>
-          <DialogDescription>
-            أدخل معلومات المتابعة القانونية 
-          </DialogDescription>
+          <DialogDescription>أدخل معلومات المتابعة القانونية</DialogDescription>
         </DialogHeader>
 
         <form
@@ -85,7 +81,7 @@ export function AddMutabaQanwnyaDialog({ open, onOpenChange, onAdd }: Props) {
             <Field className="relative">
               <FieldLabel htmlFor="txtMulhekName">اسم ملحق العقد</FieldLabel>
 
-              <Combobox items={projectStatus}>
+              <Combobox items={molhekTypes}>
                 <ComboboxInput
                   placeholder="اختر اسم ملحق العقد"
                   {...addMutabaQanwnyaRegister("txtMulhekName")}
@@ -196,7 +192,12 @@ export function AddMutabaQanwnyaDialog({ open, onOpenChange, onAdd }: Props) {
               إلغاء
             </Button>
 
-            <Button type="submit">إضافة </Button>
+            <Button
+              type="button"
+              onClick={addMutabaQanwnyaSubmit(handleAdd, onInvalidQanwnya)}
+            >
+              إضافة{" "}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

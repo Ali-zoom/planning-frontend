@@ -3,35 +3,18 @@ import React, { useState } from "react";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  AddMakawenatData,
-  EditProjectData,
-  EditProjectSchema,
-  MakawenatSchema,
-  MakawenatType,
-} from "@/lib/validation/zod-schema";
+import { MakawenatSchema, MakawenatType } from "@/lib/validation/zod-schema";
 import { FieldErrors, Form, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { PlusCircleIcon } from "lucide-react";
-import { EditMakwenatDialog } from "../new-project/EditMakwenatDialog";
+
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import useEditProject from "@/hooks/useEditProject";
-import { toast } from "@/components/ui/toast";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "sonner";
 
 import AccordionCard from "./AccordionCard";
 import useEditMakawen from "@/hooks/useUpdateMakawen";
+import Link from "next/link";
 
 interface Props {
   makawen: MakawenatType;
@@ -67,25 +50,21 @@ const MakawenEditForm = ({ makawen }: Props) => {
         : "",
       txtnotes: makawen.txtnotes,
       motabaa_fanya:
-makawen.motabaa_fanya?.map((item) => ({
+        makawen.motabaa_fanya?.map((item) => ({
           ...item,
           bookDate: item.bookDate
             ? item.bookDate.split("/").reverse().join("-")
             : "",
-             txtEstelamDate: item.txtEstelamDate
+          txtEstelamDate: item.txtEstelamDate
             ? item.txtEstelamDate.split("/").reverse().join("-")
             : "",
         })) ?? [],
-
 
       motabaa_Maly: makawen.motabaa_Maly,
       motabaa_Qanwn: makawen.motabaa_Qanwn,
       projects: makawen.projects,
     },
   });
-
-  
-  
 
   const onInvalid = (errors: FieldErrors<MakawenatType>) => {
     console.log("Validation errors:", errors);
@@ -97,7 +76,7 @@ makawen.motabaa_fanya?.map((item) => ({
 
   const queryClient = useQueryClient();
   const router = useRouter();
-   const editMakawen = useEditMakawen();
+  const editMakawen = useEditMakawen();
   const onSubmit = async (data: MakawenatType) => {
     //  console.log("data ========", data);
     // console.log("data makwenat ========", data.makwenat);
@@ -106,28 +85,32 @@ makawen.motabaa_fanya?.map((item) => ({
       {
         onSuccess: () => {
           queryClient.invalidateQueries({
+            queryKey: ["makawen", { makawenId: makawen.mukwenID }],
+            exact: true,
+          });
+          queryClient.invalidateQueries({
             queryKey: ["makawenat-list"],
             exact: false,
           });
-          toast.add({
-            type: "success",
-            description: "تم تعديل المكون بنجاح",
+          queryClient.invalidateQueries({
+            queryKey: ["project-list"],
+            exact: false,
           });
-          reset();
+          queryClient.invalidateQueries({
+            queryKey: ["project", { projectId: makawen.projectID }],
+            exact: true,
+          });
+
+          toast.success("تم تعديل المكون بنجاح");
+
           router.push("/makawenat");
         },
         onError: (error) => {
-          toast.add({
-            type: "error",
-            description: "خطأ في تعديل المكون ",
-            priority: "high",
-          });
+          toast.error("خطأ في تعديل المكون ");
         },
       },
     );
   };
-
-  const [open, setOpen] = useState(false);
 
   return (
     <section>
@@ -139,6 +122,7 @@ makawen.motabaa_fanya?.map((item) => ({
 
             <Textarea
               id="proName"
+              readOnly
               placeholder="اسم المشروع"
               {...register("projects.proname")}
               aria-invalid={!!errors.projects?.proname}
@@ -274,21 +258,15 @@ makawen.motabaa_fanya?.map((item) => ({
               إلغاء
             </Button> */}
 
-        <Button type="submit">حفظ </Button>
+        <Button className="w-full" type="submit">
+          حفظ{" "}
+        </Button>
+        <Button className="w-full mb-6" variant={"destructive"}>
+          <Link className="w-full" href={"/makawenat"}>
+            الغاء
+          </Link>
+        </Button>
       </form>
-
-      {/* <AddMakwenatDialog
-        open={openMakwenat}
-        onOpenChange={setOpenMakwenat}
-        onAdd={(data) => append(data)}
-      />
-
-      <EditMakwenatDialog
-        open={openEdit}
-        onOpenChange={setOpenEdit}
-        data={editingData}
-        onSave={handleEditSave}
-      /> */}
     </section>
   );
 };

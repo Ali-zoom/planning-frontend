@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { FieldErrors, useForm } from "react-hook-form";
@@ -17,10 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  
-    AddMotabaaMalyaType,
+  AddMotabaaMalyaType,
   AddMotabaaMalySchema,
- 
+  sanadTypes,
 } from "@/lib/validation/zod-schema";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +40,12 @@ interface Props {
   onSave: (data: AddMotabaaMalyaType) => void;
 }
 
-export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Props) {
+export function EditMutabaMalyaDialog({
+  open,
+  onOpenChange,
+  data,
+  onSave,
+}: Props) {
   const {
     register: editMutabaMalyaRegister,
     handleSubmit: editMutabaMalyaSubmit,
@@ -69,29 +71,24 @@ export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Prop
     onOpenChange(false);
   };
 
-  const projectStatus = ["سند قيد", "سند صرف"] as const;
   // Fill the form with the selected row each time the dialog opens
-    useEffect(() => {
-      if (open && data) editMutabaMalyaReset(data);
-    }, [open, data, editMutabaMalyaReset]);
-  
+  useEffect(() => {
+    if (open && data) editMutabaMalyaReset(data);
+  }, [open, data, editMutabaMalyaReset]);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>إضافة متابعة مالية</DialogTitle>
-          <DialogDescription>
-            أدخل معلومات المتابعة المالية 
-          </DialogDescription>
+          <DialogDescription>أدخل معلومات المتابعة المالية</DialogDescription>
         </DialogHeader>
 
         <form
           onSubmit={editMutabaMalyaSubmit(handleSaveMalya, onInvalidMalya)}
           className="space-y-4"
         >
-
-
-             {/* //book data and number  */}
+          {/* //book data and number  */}
           <div className="flex items-center gap-x-5">
             <Field className="relative">
               <FieldLabel htmlFor="SanadNumber">رقم السند</FieldLabel>
@@ -118,13 +115,12 @@ export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Prop
             </Field>
           </div>
 
-
           {/* //sanad type */}
           <div className="flex  items-center gap-x-5">
             <Field className="relative">
               <FieldLabel htmlFor="SanadType">نوع السند</FieldLabel>
 
-              <Combobox items={projectStatus} defaultValue={data?.SanadType || ""}>
+              <Combobox items={sanadTypes} defaultValue={data?.SanadType || ""}>
                 <ComboboxInput
                   placeholder="اختر نوع السند"
                   {...editMutabaMalyaRegister("SanadType")}
@@ -143,8 +139,7 @@ export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Prop
               </Combobox>
             </Field>
 
-
-             <Field className="relative">
+            <Field className="relative">
               <FieldLabel htmlFor="MablagMasrof">المبلغ المصروف </FieldLabel>
               <Input
                 type="number"
@@ -157,9 +152,6 @@ export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Prop
             </Field>
           </div>
 
-         
-
-        
           {/* //note */}
           <div className="flex">
             <Field className="w-full relative">
@@ -183,7 +175,12 @@ export function EditMutabaMalyaDialog({ open, onOpenChange, data, onSave }: Prop
               إلغاء
             </Button>
 
-            <Button type="submit">حفظ </Button>
+            <Button
+              type="button"
+              onClick={editMutabaMalyaSubmit(handleSaveMalya, onInvalidMalya)}
+            >
+              حفظ{" "}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
