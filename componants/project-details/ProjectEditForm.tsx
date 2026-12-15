@@ -71,6 +71,10 @@ const ProjectEditForm = ({ project }: Props) => {
           txtMobashraDate: item.txtMobashraDate
             ? item.txtMobashraDate.split("/").reverse().join("-")
             : "",
+
+             dtakedDate: item.dtakedDate
+            ? item.dtakedDate.split("/").reverse().join("-")
+            : "",
         })) ?? [],
     },
   });

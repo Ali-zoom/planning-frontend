@@ -120,6 +120,8 @@ export const MotabaaFanyaSchema = z.object({
 
 export const projectStatus = [
   "متوقف",
+  "متوقف جزئي",
+  "متوقف كلي",
   "مستمر",
   "متلكأ",
   "منجز",
@@ -168,7 +170,19 @@ export const AddMotabaaMalySchema = z.object({
   notes: z.string().nullish().optional(),
 });
 
-export const molhekTypes = ["سلفة", "امر غيار او كشف اضافي"] as const;
+export const molhekTypes = ["سلفة"
+  , "امر غيار او كشف اضافي",
+"امر غيار رقم 1",
+"امر غيار رقم 2",
+"امر غيار رقم 3",
+"امر غيار رقم 4",
+"امر غيار رقم 5",
+"امر غيار رقم 6",
+"امر غيار رقم 7",
+"امر غيار رقم 8",
+"امر غيار رقم 9",
+"امر غيار رقم 10",
+] as const;
 
 export const MotabaaQanwnySchema = z.object({
   // motabaaQanwneyaID: z.number(),
